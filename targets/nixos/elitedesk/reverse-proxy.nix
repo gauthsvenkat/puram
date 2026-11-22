@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (flakeCfg) domain;
+  inherit (flakeCfg) domains;
   inherit (targetCfg) ports;
   cfg_caddy = config.services.caddy;
   cfg_phpfpm = config.services.phpfpm;
@@ -29,14 +29,14 @@ in
       '';
     in
     {
-      "homepage.${domain}".extraConfig = proxy ports.homepage;
-      "immich.${domain}".extraConfig = proxy ports.immich;
-      "jellyfin.${domain}".extraConfig = proxy ports.jellyfin;
-      "paperless.${domain}".extraConfig = proxy ports.paperless;
+      "homepage.${domains.apex}".extraConfig = proxy ports.homepage;
+      "immich.${domains.apex}".extraConfig = proxy ports.immich;
+      "jellyfin.${domains.apex}".extraConfig = proxy ports.jellyfin;
+      "paperless.${domains.apex}".extraConfig = proxy ports.paperless;
       # Speedtest-tracker is a Laravel app; Caddy serves static assets directly
       # and hands PHP off to a phpfpm pool. The doc-root and socket come from
       # the speedtest-tracker NixOS module's evaluated config.
-      "speedtest.${domain}".extraConfig = ''
+      "speedtest.${domains.apex}".extraConfig = ''
         root * ${cfg_st.package}/public
         encode zstd gzip
         @static path *.js *.css *.gif *.png *.ico *.jpg *.jpeg
@@ -44,6 +44,6 @@ in
         php_fastcgi unix/${cfg_phpfpm.pools.speedtest-tracker.socket}
         file_server
       '';
-      "vikunja.${domain}".extraConfig = proxy ports.vikunja;
+      "vikunja.${domains.apex}".extraConfig = proxy ports.vikunja;
     };
 }
