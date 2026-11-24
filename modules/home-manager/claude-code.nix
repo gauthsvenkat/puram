@@ -23,10 +23,10 @@ in
       };
 
       settings = {
+        attribution = false;
         autoMemoryEnabled = false;
         editorMode = "vim";
         env.DISABLE_TELEMETRY = "1";
-        includeCoAuthoredBy = false;
         theme = "dark";
 
         permissions = {
