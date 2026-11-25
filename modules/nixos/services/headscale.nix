@@ -34,8 +34,8 @@ in
         key = "headscale_noise_private_key";
         inherit owner restartUnits;
       };
-      "pocket-id/pocket_id_headscale_client_secret" = {
-        sopsFile = ../../../secrets/pocket-id.yaml;
+      "headscale/pocket_id_headscale_client_secret" = {
+        sopsFile = ../../../secrets/headscale.yaml;
         key = "pocket_id_headscale_client_secret";
         inherit owner restartUnits;
       };
@@ -61,7 +61,7 @@ in
         oidc = {
           issuer = "https://${fqdns.pocket-id}";
           client_id = "headscale";
-          client_secret_path = secrets."pocket-id/pocket_id_headscale_client_secret".path;
+          client_secret_path = secrets."headscale/pocket_id_headscale_client_secret".path;
           pkce.enabled = pocketId.clients.headscale.pkce;
         };
         policy.path =

@@ -28,8 +28,8 @@ in
         key = "headscale_headplane_api_key";
         inherit owner restartUnits;
       };
-      "pocket-id/pocket_id_headplane_client_secret" = {
-        sopsFile = ../../../secrets/pocket-id.yaml;
+      "headscale/pocket_id_headplane_client_secret" = {
+        sopsFile = ../../../secrets/headscale.yaml;
         key = "pocket_id_headplane_client_secret";
         inherit owner restartUnits;
       };
@@ -51,7 +51,7 @@ in
       oidc = {
         issuer = "https://${fqdns.pocket-id}";
         client_id = "headplane";
-        client_secret_path = secrets."pocket-id/pocket_id_headplane_client_secret".path;
+        client_secret_path = secrets."headscale/pocket_id_headplane_client_secret".path;
         use_pkce = pocketId.clients.headplane.pkce;
         disable_api_key_login = true;
       };

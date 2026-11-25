@@ -130,21 +130,25 @@
               callbackUrl = "https://${fqdns.gatus}/authorization-code/callback";
               allowedGroups = [ adminGroup ];
               pkce = false;
+              secretsFile = "gatus";
             };
             headplane = {
               callbackUrl = "https://${fqdns.headplane}/admin/oidc/callback";
               allowedGroups = [ adminGroup ];
               pkce = true;
+              secretsFile = "headscale";
             };
             headscale = {
               callbackUrl = "https://${fqdns.headscale}/oidc/callback";
               allowedGroups = [ ];
               pkce = true;
+              secretsFile = "headscale";
             };
             oauth2-proxy = {
               callbackUrl = "https://${fqdns.auth}/oauth2/callback";
               allowedGroups = [ adminGroup ];
               pkce = true;
+              secretsFile = "pocket-id";
             };
           };
         };

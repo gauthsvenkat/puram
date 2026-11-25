@@ -61,27 +61,26 @@ in
     });
   };
 
-  output = {
-    "gatus" = {
-      value."pocket_id_gatus_client_secret" = lib.tf.ref "pocketid_client.gatus.client_secret";
-      sensitive = true;
-    };
-
-    "pocket-id" = {
-      value = {
-        "pocket_id_headplane_client_secret" = lib.tf.ref "pocketid_client.headplane.client_secret";
-        "pocket_id_headscale_client_secret" = lib.tf.ref "pocketid_client.headscale.client_secret";
-        "pocket_id_oauth2_proxy_client_secret" = lib.tf.ref "pocketid_client.oauth2-proxy.client_secret";
+  # foldlAttrs :: (outputs -> clientId::String -> client -> outputs) -> outputs -> { clientId::String -> client } -> outputs
+  #   where outputs = { secretsFile::String -> { value :: { key::String -> clientSecret::String }; sensitive :: Bool } }
+  output =
+    lib.foldlAttrs (
+      outputs: clientId: client:
+      lib.recursiveUpdate outputs {
+        ${client.secretsFile} = {
+          value."pocket_id_${lib.replaceStrings [ "-" ] [ "_" ] clientId}_client_secret" =
+            lib.tf.ref "pocketid_client.${clientId}.client_secret";
+          sensitive = true;
+        };
+      }
+    ) { } pocketId.clients
+    // {
+      "pocket_id_login_urls" = {
+        # genAttrs :: [ username::String ] -> (username::String -> url::String) -> { username::String -> url::String }
+        value = lib.genAttrs usernames (
+          name: "https://${fqdns.pocket-id}/lc/${lib.tf.ref "pocketid_one_time_access_token.${name}.token"}"
+        );
+        sensitive = true;
       };
-      sensitive = true;
     };
-
-    "pocket_id_login_urls" = {
-      # genAttrs :: [ username::String ] -> (username::String -> url::String) -> { username::String -> url::String }
-      value = lib.genAttrs usernames (
-        name: "https://${fqdns.pocket-id}/lc/${lib.tf.ref "pocketid_one_time_access_token.${name}.token"}"
-      );
-      sensitive = true;
-    };
-  };
 }
