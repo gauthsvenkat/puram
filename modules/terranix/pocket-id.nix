@@ -18,7 +18,7 @@ let
       last_name = lastName;
       email_verified = true;
       is_admin = true;
-      groups = [ (lib.tf.ref "pocketid_group.admins.id") ];
+      groups = [ (lib.tf.ref "pocketid_group.${pocketId.adminGroup}.id") ];
     };
   };
   # attrNames :: { username::String -> user } -> [ username::String ]
@@ -34,32 +34,23 @@ in
   };
 
   resource = {
-    pocketid_group."admins" = {
+    pocketid_group.${pocketId.adminGroup} = {
       name = pocketId.adminGroup;
       friendly_name = "Admins";
     };
 
     pocketid_user = users;
 
-    pocketid_client =
-      let
-        admins = [ (lib.tf.ref "pocketid_group.admins.id") ];
-        mkClient = name: callbackUrl: allowedGroups: {
-          inherit name;
-          client_id = pocketId.clientIds.${name};
-          callback_urls = [ callbackUrl ];
-          pkce_enabled = true;
-          allowed_user_groups = allowedGroups;
-        };
-      in
-      {
-        "gatus" = mkClient "gatus" "https://${fqdns.gatus}/authorization-code/callback" admins // {
-          pkce_enabled = false;
-        };
-        "headscale" = mkClient "headscale" "https://${fqdns.headscale}/oidc/callback" null;
-        "headplane" = mkClient "headplane" "https://${fqdns.headplane}/admin/oidc/callback" admins;
-        "oauth2-proxy" = mkClient "oauth2-proxy" "https://${fqdns.auth}/oauth2/callback" admins;
-      };
+    # mapAttrs :: (clientId::String -> client -> resource) -> { clientId::String -> client } -> { clientId::String -> resource }
+    #   where client = { callbackUrl :: String; allowedGroups :: [ group::String ]; pkce :: Bool }
+    #         resource = { name, client_id :: String; callback_urls :: [ String ]; pkce_enabled :: Bool; allowed_user_groups :: [ groupId::String ] }
+    pocketid_client = lib.mapAttrs (clientId: client: {
+      name = clientId;
+      client_id = clientId;
+      callback_urls = [ client.callbackUrl ];
+      pkce_enabled = client.pkce;
+      allowed_user_groups = map (group: lib.tf.ref "pocketid_group.${group}.id") client.allowedGroups;
+    }) pocketId.clients;
 
     # The first sign-in, to add a passkey.
     # genAttrs :: [ username::String ] -> (username::String -> token) -> { username::String -> token }

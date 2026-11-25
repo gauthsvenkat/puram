@@ -50,9 +50,9 @@ in
       };
       oidc = {
         issuer = "https://${fqdns.pocket-id}";
-        client_id = pocketId.clientIds.headplane;
+        client_id = "headplane";
         client_secret_path = secrets."pocket-id/pocket_id_headplane_client_secret".path;
-        use_pkce = true;
+        use_pkce = pocketId.clients.headplane.pkce;
         disable_api_key_login = true;
       };
     };

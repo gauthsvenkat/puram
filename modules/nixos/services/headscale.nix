@@ -60,9 +60,9 @@ in
         noise.private_key_path = secrets."headscale/headscale_noise_private_key".path;
         oidc = {
           issuer = "https://${fqdns.pocket-id}";
-          client_id = pocketId.clientIds.headscale;
+          client_id = "headscale";
           client_secret_path = secrets."pocket-id/pocket_id_headscale_client_secret".path;
-          pkce.enabled = true;
+          pkce.enabled = pocketId.clients.headscale.pkce;
         };
         policy.path =
           let

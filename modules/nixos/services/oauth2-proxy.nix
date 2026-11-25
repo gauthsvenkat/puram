@@ -37,11 +37,11 @@ in
       enable = true;
       provider = "oidc";
       oidcIssuerUrl = "https://${fqdns.pocket-id}";
-      clientID = pocketId.clientIds.oauth2-proxy;
+      clientID = "oauth2-proxy";
       clientSecretFile = secrets."pocket-id/pocket_id_oauth2_proxy_client_secret".path;
       scope = "openid email profile groups";
       httpAddress = "http://127.0.0.1:${toString ports.oauth2-proxy}";
-      redirectURL = "https://${fqdns.auth}/oauth2/callback";
+      redirectURL = pocketId.clients.oauth2-proxy.callbackUrl;
       cookie = {
         domain = subdomains;
         secretFile = secrets."pocket-id/oauth2_proxy_cookie_secret".path;

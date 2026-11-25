@@ -123,13 +123,29 @@
           pocket-id = "id.${domains.apex}";
         };
 
-        pocketId = {
+        pocketId = rec {
           adminGroup = "admins";
-          clientIds = {
-            gatus = "gatus";
-            headplane = "headplane";
-            headscale = "headscale";
-            oauth2-proxy = "oauth2-proxy";
+          clients = {
+            gatus = {
+              callbackUrl = "https://${fqdns.gatus}/authorization-code/callback";
+              allowedGroups = [ adminGroup ];
+              pkce = false;
+            };
+            headplane = {
+              callbackUrl = "https://${fqdns.headplane}/admin/oidc/callback";
+              allowedGroups = [ adminGroup ];
+              pkce = true;
+            };
+            headscale = {
+              callbackUrl = "https://${fqdns.headscale}/oidc/callback";
+              allowedGroups = [ ];
+              pkce = true;
+            };
+            oauth2-proxy = {
+              callbackUrl = "https://${fqdns.auth}/oauth2/callback";
+              allowedGroups = [ adminGroup ];
+              pkce = true;
+            };
           };
         };
 

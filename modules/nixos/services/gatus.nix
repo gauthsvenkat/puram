@@ -28,8 +28,8 @@ in
     settings = {
       security.oidc = {
         issuer-url = "https://${fqdns.pocket-id}";
-        redirect-url = "https://${fqdns.gatus}/authorization-code/callback";
-        client-id = pocketId.clientIds.gatus;
+        redirect-url = pocketId.clients.gatus.callbackUrl;
+        client-id = "gatus";
         client-secret = "\${GATUS_OIDC_CLIENT_SECRET}";
         scopes = [ "openid" ];
       };
