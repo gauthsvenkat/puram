@@ -12,6 +12,10 @@
         source = "cloudflare/cloudflare";
         version = "~> 5.0";
       };
+      healthchecksio = {
+        source = "kristofferahl/healthchecksio";
+        version = "~> 2.3";
+      };
       oci = {
         source = "oracle/oci";
         version = "~> 9.0";

@@ -17,6 +17,7 @@
     ./disko-config.nix
     ./dns.nix
     ./hardware-configuration.nix
+    ./healthcheck.nix
     ./headnet.nix
     ./ntfy.nix
   ];

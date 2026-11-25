@@ -14,6 +14,12 @@ rec {
     v6 = "fd7a:115c:a1e0::/48";
   };
 
+  healthcheck = rec {
+    interval = 60;
+    timeout = 3 * interval;
+    grace = interval;
+  };
+
   ports = {
     adguard = 3000;
     headscale = 8080;
