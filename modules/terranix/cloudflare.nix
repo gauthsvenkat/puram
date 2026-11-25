@@ -17,6 +17,7 @@ let
   controlServerIp = targetCfgs.nixos.${servers.control}.addresses.headnet;
   dnsServerIp = targetCfgs.nixos.${servers.dns}.addresses.headnet;
   homeserverIp = targetCfgs.nixos.${servers.home}.addresses.headnet;
+  monitorServerIp = targetCfgs.nixos.${servers.monitor}.addresses.headnet;
 in
 {
   variable."cloudflare_api_token".sensitive = true;
@@ -108,6 +109,7 @@ in
 
           "adguard" = mkRecord fqdns.adguard "A" dnsServerIp;
           "auth" = mkRecord fqdns.auth "A" controlServerIp;
+          "gatus" = mkRecord fqdns.gatus "A" monitorServerIp;
           "headplane" = mkRecord fqdns.headplane "A" controlServerIp;
           "wildcard" = mkRecord "*.${domains.apex}" "A" homeserverIp;
         };

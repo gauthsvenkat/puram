@@ -87,6 +87,7 @@
           control = "sentinel";
           dns = "sentinel";
           home = "elitedesk";
+          monitor = "raspi400";
         };
 
         backups = rec {
@@ -112,6 +113,8 @@
           adguard = "adguard.${domains.apex}";
           dns = "dns.${domains.apex}";
 
+          gatus = "gatus.${domains.apex}";
+
           headplane = "headplane.${domains.apex}";
           headscale = "headscale.${domains.apex}";
 
@@ -123,6 +126,7 @@
         pocketId = {
           adminGroup = "admins";
           clientIds = {
+            gatus = "gatus";
             headplane = "headplane";
             headscale = "headscale";
             oauth2-proxy = "oauth2-proxy";

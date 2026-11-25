@@ -22,7 +22,16 @@ creation_rules:
     key_groups:
       - age:
         - *elitedesk
+        - *raspi400
         - *sentinel
+        - *thinkpad-t14s
+        - *thinkpad-x1-carbon
+        - *thunderdome
+
+  - path_regex: secrets/gatus\.yaml$
+    key_groups:
+      - age:
+        - *raspi400
         - *thinkpad-t14s
         - *thinkpad-x1-carbon
         - *thunderdome
@@ -38,6 +47,7 @@ creation_rules:
   - path_regex: secrets/healthchecks\.yaml$
     key_groups:
       - age:
+        - *raspi400
         - *sentinel
         - *thinkpad-t14s
         - *thinkpad-x1-carbon

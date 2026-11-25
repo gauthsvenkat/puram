@@ -7,13 +7,14 @@
   ...
 }:
 let
-  inherit (targetCfg) healthcheck ports;
+  inherit (targetCfg) healthcheck hostname;
   inherit (config.sops) secrets;
+  pingUrlKey = "${hostname}_healthchecks_ping_url";
 in
 {
-  sops.secrets."healthchecks/sentinel_healthchecks_ping_url" = {
+  sops.secrets."healthchecks/${pingUrlKey}" = {
     sopsFile = ../../../secrets/healthchecks.yaml;
-    key = "sentinel_healthchecks_ping_url";
+    key = pingUrlKey;
   };
 
   systemd = {
@@ -22,7 +23,7 @@ in
         Type = "oneshot";
         DynamicUser = true;
         LoadCredential = [
-          "ping_url:${secrets."healthchecks/sentinel_healthchecks_ping_url".path}"
+          "ping_url:${secrets."healthchecks/${pingUrlKey}".path}"
         ];
       };
       script =
@@ -32,10 +33,10 @@ in
         in
         ''
           ping_url=$(< "$CREDENTIALS_DIRECTORY/ping_url")
-          if health=$(${curl} http://127.0.0.1:${toString ports.ntfy}/v1/health 2>&1); then
+          if health=$(${curl} ${healthcheck.guardUrl} 2>&1); then
             ${ping} "$ping_url"
           else
-            ${ping} --data-raw "ntfy: $health" "$ping_url/log"
+            ${ping} --data-raw "${healthcheck.guardUrl}: $health" "$ping_url/log"
           fi
         '';
     };

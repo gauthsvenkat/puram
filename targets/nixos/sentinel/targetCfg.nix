@@ -18,6 +18,7 @@ rec {
     interval = 60;
     timeout = 3 * interval;
     grace = interval;
+    guardUrl = "http://127.0.0.1:${toString ports.ntfy}/v1/health";
   };
 
   ports = {

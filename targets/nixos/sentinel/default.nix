@@ -6,6 +6,7 @@
     ../../../modules/nixos/services/caddy.nix
     ../../../modules/nixos/services/headplane.nix
     ../../../modules/nixos/services/headscale.nix
+    ../../../modules/nixos/services/healthcheck.nix
     ../../../modules/nixos/services/litestream.nix
     ../../../modules/nixos/services/ntfy.nix
     ../../../modules/nixos/services/oauth2-proxy.nix
@@ -17,7 +18,6 @@
     ./disko-config.nix
     ./dns.nix
     ./hardware-configuration.nix
-    ./healthcheck.nix
     ./headnet.nix
     ./ntfy.nix
   ];

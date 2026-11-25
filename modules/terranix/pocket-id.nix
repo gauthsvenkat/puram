@@ -53,6 +53,9 @@ in
         };
       in
       {
+        "gatus" = mkClient "gatus" "https://${fqdns.gatus}/authorization-code/callback" admins // {
+          pkce_enabled = false;
+        };
         "headscale" = mkClient "headscale" "https://${fqdns.headscale}/oidc/callback" null;
         "headplane" = mkClient "headplane" "https://${fqdns.headplane}/admin/oidc/callback" admins;
         "oauth2-proxy" = mkClient "oauth2-proxy" "https://${fqdns.auth}/oauth2/callback" admins;
@@ -67,20 +70,27 @@ in
     });
   };
 
-  output."pocket-id" = {
-    value = {
-      "pocket_id_headplane_client_secret" = lib.tf.ref "pocketid_client.headplane.client_secret";
-      "pocket_id_headscale_client_secret" = lib.tf.ref "pocketid_client.headscale.client_secret";
-      "pocket_id_oauth2_proxy_client_secret" = lib.tf.ref "pocketid_client.oauth2-proxy.client_secret";
+  output = {
+    "gatus" = {
+      value."pocket_id_gatus_client_secret" = lib.tf.ref "pocketid_client.gatus.client_secret";
+      sensitive = true;
     };
-    sensitive = true;
-  };
 
-  output."pocket_id_login_urls" = {
-    # genAttrs :: [ username::String ] -> (username::String -> url::String) -> { username::String -> url::String }
-    value = lib.genAttrs usernames (
-      name: "https://${fqdns.pocket-id}/lc/${lib.tf.ref "pocketid_one_time_access_token.${name}.token"}"
-    );
-    sensitive = true;
+    "pocket-id" = {
+      value = {
+        "pocket_id_headplane_client_secret" = lib.tf.ref "pocketid_client.headplane.client_secret";
+        "pocket_id_headscale_client_secret" = lib.tf.ref "pocketid_client.headscale.client_secret";
+        "pocket_id_oauth2_proxy_client_secret" = lib.tf.ref "pocketid_client.oauth2-proxy.client_secret";
+      };
+      sensitive = true;
+    };
+
+    "pocket_id_login_urls" = {
+      # genAttrs :: [ username::String ] -> (username::String -> url::String) -> { username::String -> url::String }
+      value = lib.genAttrs usernames (
+        name: "https://${fqdns.pocket-id}/lc/${lib.tf.ref "pocketid_one_time_access_token.${name}.token"}"
+      );
+      sensitive = true;
+    };
   };
 }
