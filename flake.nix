@@ -123,6 +123,8 @@
           pocket-id = "id.${domains.apex}";
         };
 
+        ntfy.publishers.gatus.topic = "gatus";
+
         pocketId = rec {
           adminGroup = "admins";
           clients = {

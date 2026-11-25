@@ -26,6 +26,7 @@ in
         mkHttps = name: url: {
           inherit name url;
           group = "sentinel";
+          alerts = [ { type = "ntfy"; } ];
           conditions = [
             "[STATUS] < 300"
             "[CERTIFICATE_EXPIRATION] > 240h"
@@ -41,6 +42,7 @@ in
         {
           name = "adguard";
           group = "sentinel";
+          alerts = [ { type = "ntfy"; } ];
           url = dnsServerIp;
           dns = {
             query-name = "example.com";
