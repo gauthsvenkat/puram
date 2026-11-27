@@ -88,6 +88,7 @@
           dns = "sentinel";
           home = "elitedesk";
           monitor = "raspi400";
+          tracker = "argus";
         };
 
         backups = rec {
@@ -115,12 +116,16 @@
 
           gatus = "gatus.${domains.apex}";
 
+          gps = "gps.${domains.apex}";
+
           headplane = "headplane.${domains.apex}";
           headscale = "headscale.${domains.apex}";
 
           ntfy = "ntfy.${domains.apex}";
 
           pocket-id = "id.${domains.apex}";
+
+          traccar = "traccar.${domains.apex}";
         };
 
         ntfy.publishers.gatus.topic = "gatus";
@@ -151,6 +156,12 @@
               allowedGroups = [ adminGroup ];
               pkce = true;
               secretsFile = "pocket-id";
+            };
+            traccar = {
+              callbackUrl = "https://${fqdns.traccar}/api/session/openid/callback";
+              allowedGroups = [ adminGroup ];
+              pkce = false;
+              secretsFile = "traccar";
             };
           };
         };

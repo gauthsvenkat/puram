@@ -30,4 +30,5 @@ The organization was originally inspired by the [polylith](https://polylith.gitb
   - [openwrt](./how-to/openwrt.md)
   - [recovery](./how-to/recovery.md)
   - [secrets](./how-to/secrets.md)
+  - [traccar](./how-to/traccar.md)
   - [zfs](./how-to/zfs.md)

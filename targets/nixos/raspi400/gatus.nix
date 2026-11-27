@@ -32,6 +32,7 @@ in
             "[CERTIFICATE_EXPIRATION] > 240h"
           ];
         };
+        trackerPort = targetCfgs.nixos.${servers.tracker}.ports.traccar-teltonika-tls;
       in
       [
         (mkHttps "headscale" "https://${fqdns.headscale}/health")
@@ -49,6 +50,18 @@ in
             query-type = "A";
           };
           conditions = [ "[DNS_RCODE] == NOERROR" ];
+        }
+        {
+          name = "traccar-teltonika";
+          group = "argus";
+          alerts = [ { type = "ntfy"; } ];
+          url = "tls://${fqdns.gps}:${toString trackerPort}";
+          # The certificate is from a private CA, which gatus can't verify.
+          client.insecure = true;
+          conditions = [
+            "[CONNECTED] == true"
+            "[CERTIFICATE_EXPIRATION] > 720h"
+          ];
         }
       ];
   };

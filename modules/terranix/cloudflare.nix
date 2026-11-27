@@ -18,6 +18,7 @@ let
   dnsServerIp = targetCfgs.nixos.${servers.dns}.addresses.headnet;
   homeserverIp = targetCfgs.nixos.${servers.home}.addresses.headnet;
   monitorServerIp = targetCfgs.nixos.${servers.monitor}.addresses.headnet;
+  trackerServerIp = targetCfgs.nixos.${servers.tracker}.addresses.headnet;
 in
 {
   variable."cloudflare_api_token".sensitive = true;
@@ -102,7 +103,15 @@ in
             lib.tf.ref "data.oci_core_vnic.sentinel.ipv6addresses[0]"
           );
 
+          "${servers.tracker}_ipv4" = mkRecord "${servers.tracker}.${domains.oci}" "A" (
+            lib.tf.ref "oci_core_public_ip.${servers.tracker}.ip_address"
+          );
+          "${servers.tracker}_ipv6" = mkRecord "${servers.tracker}.${domains.oci}" "AAAA" (
+            lib.tf.ref "data.oci_core_vnic.${servers.tracker}.ipv6addresses[0]"
+          );
+
           "dns" = mkRecord fqdns.dns "CNAME" "${servers.dns}.${domains.oci}";
+          "gps" = mkRecord fqdns.gps "CNAME" "${servers.tracker}.${domains.oci}";
           "headscale" = mkRecord fqdns.headscale "CNAME" "${servers.control}.${domains.oci}";
           "ntfy" = mkRecord fqdns.ntfy "CNAME" "${servers.control}.${domains.oci}";
           "pocket-id" = mkRecord fqdns.pocket-id "CNAME" "${servers.control}.${domains.oci}";
@@ -111,6 +120,7 @@ in
           "auth" = mkRecord fqdns.auth "A" controlServerIp;
           "gatus" = mkRecord fqdns.gatus "A" monitorServerIp;
           "headplane" = mkRecord fqdns.headplane "A" controlServerIp;
+          "traccar" = mkRecord fqdns.traccar "A" trackerServerIp;
           "wildcard" = mkRecord "*.${domains.apex}" "A" homeserverIp;
         };
     };

@@ -11,8 +11,11 @@ let
   inherit (flakeCfg) domains workstationKeys;
   inherit (targetCfg) alertEmail;
   inherit (targetCfg.oci) tenancyOcid;
-  sentinelIp = targetCfgs.nixos."sentinel".addresses.vcn;
   stunPort = targetCfgs.nixos."sentinel".ports.headscale-stun;
+  teltonikaPort = targetCfgs.nixos."argus".ports.traccar-teltonika-tls;
+  # filterAttrs :: (hostname::String -> targetCfg -> Bool) -> { hostname::String -> targetCfg } -> { hostname::String -> targetCfg }
+  # :: { hostname::String -> targetCfg }, hosts with an `addresses.vcn`
+  instanceCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? addresses.vcn) targetCfgs.nixos;
 in
 {
   variable = {
@@ -30,6 +33,13 @@ in
   };
 
   data = {
+    # Auth
+    oci_identity_domains."default" = {
+      compartment_id = tenancyOcid;
+      display_name = "Default";
+    };
+
+    # Compute
     oci_core_images."ubuntu" = {
       compartment_id = tenancyOcid;
       operating_system = "Canonical Ubuntu";
@@ -39,23 +49,38 @@ in
       sort_order = "DESC";
     };
     oci_identity_availability_domains."main".compartment_id = tenancyOcid;
-    oci_identity_domains."default" = {
-      compartment_id = tenancyOcid;
-      display_name = "Default";
-    };
 
-    oci_core_vnic_attachments."sentinel" = {
+    # Network
+    # Each VM has a reserved public IPv4 address, which stays the same when the VM is rebuilt.
+    # Oracle does not attach that address to the VM, but to the private address of the VM's
+    # network card (VNIC), and the VM does not tell us the id of that private address.
+    # So we look it up in three steps: the VM's network cards, then the first card, then the
+    # private addresses on that card. The card also gives the VM's IPv6 address for the DNS records.
+    # mapAttrs :: (hostname::String -> targetCfg -> vnicAttachments) -> { hostname::String -> targetCfg } -> { hostname::String -> vnicAttachments }
+    #   where vnicAttachments = { compartment_id, instance_id :: String }
+    oci_core_vnic_attachments = lib.mapAttrs (hostname: _: {
       compartment_id = tenancyOcid;
-      instance_id = lib.tf.ref "oci_core_instance.sentinel.id";
-    };
-    oci_core_vnic."sentinel".vnic_id =
-      lib.tf.ref "data.oci_core_vnic_attachments.sentinel.vnic_attachments[0].vnic_id";
-    oci_core_private_ips."sentinel".vnic_id = lib.tf.ref "data.oci_core_vnic.sentinel.id";
+      instance_id = lib.tf.ref "oci_core_instance.${hostname}.id";
+    }) instanceCfgs;
+    # mapAttrs :: (hostname::String -> targetCfg -> vnic) -> { hostname::String -> targetCfg } -> { hostname::String -> vnic }
+    #   where vnic = { vnic_id :: String }
+    oci_core_vnic = lib.mapAttrs (hostname: _: {
+      vnic_id = lib.tf.ref "data.oci_core_vnic_attachments.${hostname}.vnic_attachments[0].vnic_id";
+    }) instanceCfgs;
+    # mapAttrs :: (hostname::String -> targetCfg -> privateIps) -> { hostname::String -> targetCfg } -> { hostname::String -> privateIps }
+    #   where privateIps = { vnic_id :: String }
+    oci_core_private_ips = lib.mapAttrs (hostname: _: {
+      vnic_id = lib.tf.ref "data.oci_core_vnic.${hostname}.id";
+    }) instanceCfgs;
   };
 
   resource =
     let
       idcsEndpoint = lib.tf.ref "data.oci_identity_domains.default.domains[0].url";
+      serviceNsgNames = {
+        "argus" = [ "traccar" ];
+        "sentinel" = [ "headscale" ];
+      };
     in
     {
       # Auth
@@ -212,23 +237,26 @@ in
         ingress_security_rules = [ ];
       };
 
-      # base NSG
-      oci_core_network_security_group."base" = {
-        compartment_id = tenancyOcid;
-        vcn_id = lib.tf.ref "oci_core_vcn.main.id";
-        display_name = "base";
-      };
-
-      # headscale NSG
-      oci_core_network_security_group."headscale" = {
-        compartment_id = tenancyOcid;
-        vcn_id = lib.tf.ref "oci_core_vcn.main.id";
-        display_name = "headscale";
-      };
+      # NSGs
+      # genAttrs :: [ nsgName::String ] -> (nsgName::String -> nsg) -> { nsgName::String -> nsg }
+      #   where nsg = { compartment_id, vcn_id, display_name :: String }
+      oci_core_network_security_group =
+        lib.genAttrs
+          [
+            "base"
+            "headscale"
+            "traccar"
+          ]
+          (nsgName: {
+            compartment_id = tenancyOcid;
+            vcn_id = lib.tf.ref "oci_core_vcn.main.id";
+            display_name = nsgName;
+          });
       oci_core_network_security_group_security_rule =
         let
           baseNsgId = lib.tf.ref "oci_core_network_security_group.base.id";
           headscaleNsgId = lib.tf.ref "oci_core_network_security_group.headscale.id";
+          traccarNsgId = lib.tf.ref "oci_core_network_security_group.traccar.id";
         in
         {
           "base_egress_ipv4" = {
@@ -350,26 +378,50 @@ in
               max = stunPort;
             };
           };
+
+          # traccar
+          "traccar_teltonika_ipv4" = {
+            network_security_group_id = traccarNsgId;
+            direction = "INGRESS";
+            protocol = "6"; # TCP
+            source = "0.0.0.0/0";
+            source_type = "CIDR_BLOCK";
+            tcp_options.destination_port_range = {
+              min = teltonikaPort;
+              max = teltonikaPort;
+            };
+          };
+          "traccar_teltonika_ipv6" = {
+            network_security_group_id = traccarNsgId;
+            direction = "INGRESS";
+            protocol = "6"; # TCP
+            source = "::/0";
+            source_type = "CIDR_BLOCK";
+            tcp_options.destination_port_range = {
+              min = teltonikaPort;
+              max = teltonikaPort;
+            };
+          };
         };
 
       # Compute
-      # sentinel
-      oci_core_instance."sentinel" = {
+      # mapAttrs :: (hostname::String -> targetCfg -> instance) -> { hostname::String -> targetCfg } -> { hostname::String -> instance }
+      #   where instance = the arguments of `oci_core_instance`
+      oci_core_instance = lib.mapAttrs (hostname: targetCfg: {
         availability_domain = lib.tf.ref "data.oci_identity_availability_domains.main.availability_domains[0].name";
         compartment_id = tenancyOcid;
-        display_name = "sentinel";
+        display_name = hostname;
         shape = "VM.Standard.A1.Flex";
         create_vnic_details = {
           subnet_id = lib.tf.ref "oci_core_subnet.public.id";
-          hostname_label = "sentinel";
+          hostname_label = hostname;
           assign_ipv6ip = true;
           # No ephemeral IPv4; we assign a static one below.
           assign_public_ip = false;
-          nsg_ids = [
-            (lib.tf.ref "oci_core_network_security_group.base.id")
-            (lib.tf.ref "oci_core_network_security_group.headscale.id")
-          ];
-          private_ip = sentinelIp;
+          nsg_ids = map (nsgName: lib.tf.ref "oci_core_network_security_group.${nsgName}.id") (
+            [ "base" ] ++ serviceNsgNames.${hostname}
+          );
+          private_ip = targetCfg.addresses.vcn;
         };
         metadata.ssh_authorized_keys = lib.concatLines workstationKeys;
         shape_config = {
@@ -389,13 +441,15 @@ in
           "metadata"
           "source_details"
         ];
-      };
-      oci_core_public_ip."sentinel" = {
+      }) instanceCfgs;
+      # mapAttrs :: (hostname::String -> targetCfg -> publicIp) -> { hostname::String -> targetCfg } -> { hostname::String -> publicIp }
+      #   where publicIp = { compartment_id, display_name, lifetime, private_ip_id :: String }
+      oci_core_public_ip = lib.mapAttrs (hostname: _: {
         compartment_id = tenancyOcid;
-        display_name = "sentinel";
+        display_name = hostname;
         lifetime = "RESERVED";
-        private_ip_id = lib.tf.ref "data.oci_core_private_ips.sentinel.private_ips[0].id";
-      };
+        private_ip_id = lib.tf.ref "data.oci_core_private_ips.${hostname}.private_ips[0].id";
+      }) instanceCfgs;
     };
 
   output."tofu" = {
