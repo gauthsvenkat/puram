@@ -4,6 +4,9 @@
 
 Make a partition scheme with [disko](https://github.com/nix-community/disko) in `targets/nixos/<hostname>/disko-config.nix` (e.g. [elitedesk's](../targets/nixos/elitedesk/disko-config.nix)).
 
+> [!NOTE]
+> On a target that isn't running the NixOS installer, nixos-anywhere can fail with `Out of memory`. For the install at least, make sure the host has a healthy amount of RAM (more than 4 GB).
+
 ### On NixOS live boot
 
 Boot the target from the NixOS live ISO with root ssh enabled and note its IP.
