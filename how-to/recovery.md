@@ -53,3 +53,9 @@ domain=<domain>
    ```sh
    just tf apply
    ```
+
+## Tracker server
+
+The tracker server runs Traccar. pgBackRest backs up its database to Scaleway, and restores it before PostgreSQL starts if the database is missing ([`backups.nix`](../targets/nixos/argus/backups.nix)).
+
+Pretty straightforward to recover; just make sure the old host isn't running, [install NixOS](./nixos.md#installing) on the new one and deploy. Two hosts that write to the same backups corrupt them.

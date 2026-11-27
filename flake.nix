@@ -98,6 +98,7 @@
             headscale = "example-headscale";
             homeserver = "backups";
             pocket-id = "example-pocket-id";
+            traccar = "example-traccar";
           };
         };
 

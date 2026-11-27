@@ -7,6 +7,7 @@
     ../../../modules/nixos/services/tailscale.nix
     ../../../modules/nixos/services/traccar.nix
 
+    ./backups.nix
     ./disko-config.nix
     ./hardware-configuration.nix
     ./traccar.nix
