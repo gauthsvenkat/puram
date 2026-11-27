@@ -56,6 +56,7 @@ in
         {
           CONFIG_USE_ENVIRONMENT_VARIABLES = "true";
           DATABASE_URL = "jdbc:postgresql://localhost/${databaseName}?socketFactory=${socketFactory}&socketFactoryArg=${socketPath}";
+          TZ = "UTC";
         };
       settings = {
         database = {
