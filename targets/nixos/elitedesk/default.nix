@@ -1,9 +1,4 @@
-{
-  targetCfg,
-
-  pkgs,
-  ...
-}:
+{ targetCfg, ... }:
 let
   inherit (targetCfg) zpool;
 in
@@ -15,7 +10,6 @@ in
     ../../../modules/nixos/services/immich.nix
     ../../../modules/nixos/services/jellyfin.nix
     ../../../modules/nixos/services/paperless-ngx.nix
-    ../../../modules/nixos/services/postgresql.nix
     ../../../modules/nixos/services/speedtest-tracker.nix
     ../../../modules/nixos/services/tailscale.nix
     ../../../modules/nixos/services/vikunja.nix
@@ -27,14 +21,13 @@ in
     ./hardware-acceleration.nix
     ./hardware-configuration.nix
     ./media-permissions.nix
+    ./postgresql.nix
     ./reverse-proxy.nix
     ./zfs-encryption.nix
     ./zfs-snapshots.nix
   ];
 
   boot.zfs.extraPools = [ zpool ];
-
-  services.postgresql.package = pkgs.postgresql_17;
 
   sops.defaultSopsFile = ../../../secrets/homeserver.yaml;
 

@@ -38,6 +38,7 @@ in
     };
 
     postgresql = {
+      enable = true;
       ensureDatabases = [ cfg.database.database ];
       ensureUsers = [
         {
