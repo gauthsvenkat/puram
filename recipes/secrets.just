@@ -31,7 +31,7 @@ copy name:
 rotate address name: && (copy name)
     just terranix::tf apply -replace={{ address }}
 
-create-tracker-ca: && renew-tracker-cert
+create-gps-ca: && renew-gps-cert
     #!/usr/bin/env bash
     {{ private-tmpdir }}
 
@@ -42,17 +42,17 @@ create-tracker-ca: && renew-tracker-cert
 
     jq --null-input --rawfile key "$dir/root.key" --rawfile crt "$dir/root.crt" \
       '{root_ca_key: $key, root_ca_crt: $crt}' |
-      sops encrypt --filename-override secrets/tracker-ca.yaml \
-        --input-type json --output-type yaml --output secrets/tracker-ca.yaml
+      sops encrypt --filename-override secrets/gps-ca.yaml \
+        --input-type json --output-type yaml --output secrets/gps-ca.yaml
 
-renew-tracker-cert:
+renew-gps-cert:
     #!/usr/bin/env bash
     {{ private-tmpdir }}
 
     fqdn=gps.example.com
 
-    sops decrypt --extract '["root_ca_key"]' secrets/tracker-ca.yaml > "$dir/root.key"
-    sops decrypt --extract '["root_ca_crt"]' secrets/tracker-ca.yaml > "$dir/root.crt"
+    sops decrypt --extract '["root_ca_key"]' secrets/gps-ca.yaml > "$dir/root.key"
+    sops decrypt --extract '["root_ca_crt"]' secrets/gps-ca.yaml > "$dir/root.crt"
 
     openssl req -x509 -newkey rsa:2048 -noenc -days 365 \
       -CA "$dir/root.crt" -CAkey "$dir/root.key" \

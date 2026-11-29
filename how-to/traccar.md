@@ -30,14 +30,14 @@ The tracker trusts one private root, valid until year 2100. The root signs the s
 
 #### Bootstrap (or to replace the root CA)
 
-1. Run `just secrets create-tracker-ca`. It makes a new root and a server certificate from it.
-2. Decrypt the root: `sops decrypt --extract '["root_ca_crt"]' secrets/tracker-ca.yaml > root.crt`.
+1. Run `just secrets create-gps-ca`. It makes a new root and a server certificate from it.
+2. Decrypt the root: `sops decrypt --extract '["root_ca_crt"]' secrets/gps-ca.yaml > root.crt`.
 3. Upload it in TCT under Device status > TLS certificate file management > Primary server certificate, as "Records server certificate". An upload replaces all certificates on the tracker.
 4. Deploy.
 
 #### Renew the server certificate
 
-Run `just secrets renew-tracker-cert` and deploy tracker VM.
+Run `just secrets renew-gps-cert` and deploy tracker VM.
 
 ## Tracker
 
