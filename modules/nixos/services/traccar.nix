@@ -64,6 +64,13 @@ in
           TZ = "UTC";
         };
       settings = {
+        coordinates = {
+          # HACK: The tracker sends 0, 0 while it has no position, e.g. after a restart. Traccar can
+          # only drop such a record (`filter.zero`), AND its alarm with it. So instead, a position
+          # further than `maxError` from the last one gets the last one's coordinates.
+          filter = "true";
+          maxError = "1000000"; # metres
+        };
         database = {
           driver = "org.postgresql.Driver";
           user = "traccar";
