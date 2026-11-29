@@ -20,7 +20,7 @@ Settings > Devices > add:
 
 ### Tracker connection
 
-[ghostunnel](https://github.com/ghostunnel/ghostunnel) ends the tracker's TLS on port 80 and passes the data to Traccar on `127.0.0.1:5027`.
+[ghostunnel](https://github.com/ghostunnel/ghostunnel) ends the tracker's TLS on port 80 and passes the data to Traccar on `127.0.0.1:5027`. It accepts only a client with the tracker's certificate.
 
 Port 80, because the current SIM's network drops the server's replies on 5027; other ports are untested. Caddy has no HTTP redirect on this host, to keep the port free.
 
@@ -28,12 +28,22 @@ Port 80, because the current SIM's network drops the server's replies on 5027; o
 
 The tracker trusts one private root, valid until year 2100. The root signs the server certificate for `gps.<domain>`.
 
-#### Bootstrap (or to replace the root CA)
+The server trusts one certificate: the tracker's own, self-signed, valid until year 2100. Its key is on the tracker only.
 
-1. Run `just secrets create-gps-ca`. It makes a new root and a server certificate from it.
-2. Decrypt the root: `sops decrypt --extract '["root_ca_crt"]' secrets/gps-ca.yaml > root.crt`.
-3. Upload it in TCT under Device status > TLS certificate file management > Primary server certificate, as "Records server certificate". An upload replaces all certificates on the tracker.
+#### Bootstrap (or to replace the root CA or the tracker's certificate)
+
+1. Run `just secrets create-gps-ca`. It makes a new root and a server certificate from it. Skip this to replace only the tracker's certificate.
+2. Run `just secrets create-tracker-cert`. It makes the tracker's certificate and key, and puts them with the root certificate in `$XDG_RUNTIME_DIR/tracker-tls`.
+3. Upload all three in TCT under Device status > TLS certificate file management > Primary server certificate. An upload replaces all certificates on the tracker.
+
+   | Slot | File |
+   |---|---|
+   | Records server certificate | `root.crt` |
+   | Device certificate | `tracker.crt` |
+   | Device private key | `tracker.pem.key` |
+
 4. Deploy.
+5. [Optional] Delete `$XDG_RUNTIME_DIR/tracker-tls` and the copies of the files.
 
 #### Renew the server certificate
 
@@ -101,9 +111,11 @@ Changes from the factory configuration (firmware 3.7.3), IDs from the [parameter
 | ID | Setting | Factory | Set |
 |---|---|---|---|
 | `102` | Power saving mode | 0 (off) | 3 (online sleep) |
+| `108` | LEDs | 1 (on) | 0 (off) |
 | `2004` | Server domain | empty | `gps.<domain>` |
 | `2005` | Server port | 0 | 80 |
 | `2020` | Server encryption | none | TLS/DTLS |
+| `3004` | SMS password | empty | set |
 | `4000`-`4002` | Authorised numbers | empty | owner, partner, backup |
 | `10050`, `10150` | Moving: record every, home and roaming | 300 s | 30 s |
 | `10055`, `10155` | Moving: send every, home and roaming | 120 s | 30 s |
@@ -113,7 +125,7 @@ Changes from the factory configuration (firmware 3.7.3), IDs from the [parameter
 | `1024900` | Jamming priority | 0 (off) | 2 (high) |
 | `1025200` | Unplug priority | 0 (off) | 2 (high) |
 
-TODO: Turn the LEDs off (`108`) after installation on the motorcycle.
+Parameters can also be changed with [commands](https://wiki.teltonika-gps.com/view/FTC880_SMS/GPRS_Command_List), from Traccar or by SMS.
 
 ### Firmware
 

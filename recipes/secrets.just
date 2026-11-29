@@ -1,10 +1,10 @@
 set working-directory := '..'
 
-private-tmpdir := '''
+private-dir := '''
     set -euo pipefail
     umask 077
-    dir=$(mktemp --directory --tmpdir="$XDG_RUNTIME_DIR")
-    trap 'rm -rf "$dir"' EXIT
+    dir=$XDG_RUNTIME_DIR/tracker-tls
+    mkdir -p "$dir"
 '''
 
 edit name="homeserver":
@@ -31,9 +31,13 @@ copy name:
 rotate address name: && (copy name)
     just terranix::tf apply -replace={{ address }}
 
+[private]
+set-file name key file:
+    jq --raw-input --slurp . "{{ file }}" | sops set --value-stdin secrets/{{ name }}.yaml '["{{ key }}"]'
+
 create-gps-ca: && renew-gps-cert
     #!/usr/bin/env bash
-    {{ private-tmpdir }}
+    {{ private-dir }}
 
     openssl req -x509 -newkey rsa:2048 -noenc -not_after 21000101000000Z \
       -keyout "$dir/root.key" -out "$dir/root.crt" -subj "/CN=Agam Root CA" \
@@ -47,7 +51,7 @@ create-gps-ca: && renew-gps-cert
 
 renew-gps-cert:
     #!/usr/bin/env bash
-    {{ private-tmpdir }}
+    {{ private-dir }}
 
     fqdn=gps.example.com
 
@@ -62,5 +66,20 @@ renew-gps-cert:
       -addext "keyUsage=critical,digitalSignature,keyEncipherment" \
       -addext "extendedKeyUsage=serverAuth"
 
-    jq --raw-input --slurp . "$dir/gps.key" | sops set --value-stdin secrets/traccar.yaml '["gps_tls_key"]'
-    jq --raw-input --slurp . "$dir/gps.crt" | sops set --value-stdin secrets/traccar.yaml '["gps_tls_crt"]'
+    just secrets::set-file traccar gps_tls_key "$dir/gps.key"
+    just secrets::set-file traccar gps_tls_crt "$dir/gps.crt"
+
+create-tracker-cert:
+    #!/usr/bin/env bash
+    {{ private-dir }}
+
+    openssl req -x509 -newkey rsa:2048 -noenc -not_after 21000101000000Z \
+      -out "$dir/tracker.crt" -keyout "$dir/tracker.pem.key" -subj "/CN=ftc880" \
+      -addext "basicConstraints=critical,CA:FALSE" \
+      -addext "keyUsage=critical,digitalSignature" \
+      -addext "extendedKeyUsage=clientAuth"
+
+    # Extract gps's root CA certificate to make it easier to copy to the tracker.
+    sops decrypt --extract '["root_ca_crt"]' secrets/gps-ca.yaml > "$dir/root.crt"
+
+    just secrets::set-file traccar tracker_tls_crt "$dir/tracker.crt"

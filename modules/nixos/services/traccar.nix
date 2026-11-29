@@ -31,6 +31,11 @@ in
         sopsFile = ../../../secrets/traccar.yaml;
         key = "pocket_id_traccar_client_secret";
       };
+      "traccar/tracker_tls_crt" = {
+        sopsFile = ../../../secrets/traccar.yaml;
+        key = "tracker_tls_crt";
+        restartUnits = [ "ghostunnel-server-traccar-teltonika.service" ];
+      };
     };
     templates."traccar_env" = {
       content = "OPENID_CLIENT_SECRET=${sops.placeholder."traccar/pocket_id_traccar_client_secret"}\n";
@@ -89,8 +94,8 @@ in
         target = "127.0.0.1:${toString ports.traccar-teltonika}";
         cert = sops.secrets."traccar/gps_tls_crt".path;
         key = sops.secrets."traccar/gps_tls_key".path;
-        # TODO: Require a client certificate from the tracker.
-        disableAuthentication = true;
+        cacert = sops.secrets."traccar/tracker_tls_crt".path;
+        allowCN = [ "ftc880" ];
       };
     };
 
