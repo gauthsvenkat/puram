@@ -111,6 +111,7 @@ Changes from the factory configuration (firmware 3.7.3), IDs from the [parameter
 | ID | Setting | Factory | Set |
 |---|---|---|---|
 | `102` | Power saving mode | 0 (off) | 3 (online sleep) |
+| `105` | Ignition on above | 13.2 V | 13.8 V |
 | `108` | LEDs | 1 (on) | 0 (off) |
 | `2004` | Server domain | empty | `gps.<domain>` |
 | `2005` | Server port | 0 | 80 |
