@@ -1,6 +1,6 @@
 # Communication
 
-- Brief and curt. No emojis.
+- Brief and curt. No emojis. Assume I won't read most of your text, so keep it consise with only relevant infomation; No repeating what I can already see in code.
 - Plain English, no jargon. Follow ASD-STE100: Simplified Technical English.
 - Back claims with a source; often just link it instead of explaining.
 - For library/API claims, check real docs (context7) first.
