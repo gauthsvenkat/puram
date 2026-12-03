@@ -1,7 +1,11 @@
 {
   inputs,
+
   flakeCfg,
+
   targetCfgs,
+
+  libAgam,
 }:
 let
   inherit (inputs.nixpkgs) lib;
@@ -26,6 +30,8 @@ let
           targetCfg
 
           targetCfgs
+
+          libAgam
           ;
       };
       modules = [ ../targets/nixos/${name} ];

@@ -3,6 +3,8 @@
   targetCfg,
 
   targetCfgs,
+
+  libAgam,
   ...
 }:
 let
@@ -21,12 +23,7 @@ in
         protocols h1 h2
       }
     '';
-    virtualHosts.${fqdns.traccar}.extraConfig = ''
-      @headnet remote_ip ${headnetPrefixes.v4} ${headnetPrefixes.v6}
-      handle @headnet {
-        reverse_proxy 127.0.0.1:${toString ports.traccar}
-      }
-      respond 404
-    '';
+    virtualHosts.${fqdns.traccar}.extraConfig =
+      libAgam.mkHeadnetOnly headnetPrefixes "reverse_proxy 127.0.0.1:${toString ports.traccar}";
   };
 }

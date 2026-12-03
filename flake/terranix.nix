@@ -1,7 +1,11 @@
 {
   inputs,
+
   flakeCfg,
+
   targetCfgs,
+
+  libAgam,
 }:
 let
   pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";
@@ -20,6 +24,8 @@ let
           targetCfg
 
           targetCfgs
+
+          libAgam
           ;
       };
       modules = [ ../targets/terranix/${name} ];

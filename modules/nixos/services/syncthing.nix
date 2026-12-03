@@ -4,13 +4,12 @@
   targetCfgs,
 
   lib,
+  libAgam,
   ...
 }:
 let
   inherit (targetCfg) homeDirectory username;
-  # filterAttrs :: (hostname::String -> targetCfg -> Bool) -> { hostname::String -> targetCfg } -> { hostname::String -> targetCfg }
-  # :: { hostname::String -> targetCfg }, hosts with a syncthingId
-  syncthingCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? syncthingId) targetCfgs.nixos;
+  syncthingCfgs = libAgam.targetCfgsWith "syncthingId" targetCfgs.nixos;
 in
 {
   services.syncthing = {

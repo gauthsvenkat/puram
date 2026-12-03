@@ -4,6 +4,7 @@
 
   config,
   lib,
+  libAgam,
   ...
 }:
 let
@@ -16,25 +17,14 @@ let
 in
 {
   sops = {
-    secrets =
-      let
-        sopsFile = ../../../secrets/ntfy.yaml;
-      in
-      {
-        "ntfy/ntfy_auth_users" = {
-          inherit sopsFile;
-          key = "ntfy_auth_users";
-        };
-      }
-      # genAttrs' :: [ user::String ] -> (user::String -> { name :: String; value :: secret }) -> { name::String -> secret }
-      #   where secret = { sopsFile :: Path; key :: String }
-      // lib.genAttrs' publisherNames (
-        user:
-        lib.nameValuePair "ntfy/ntfy_${user}_access_token" {
-          inherit sopsFile;
-          key = "ntfy_${user}_access_token";
-        }
-      );
+    secrets = libAgam.mkSopsSecrets {
+      file = ../../../secrets/ntfy.yaml;
+      keys = [
+        "ntfy_auth_users"
+      ]
+      # map :: (user::String -> key::String) -> [ user::String ] -> [ key::String ]
+      ++ map (user: "ntfy_${user}_access_token") publisherNames;
+    };
     templates."ntfy_env" = {
       content =
         let

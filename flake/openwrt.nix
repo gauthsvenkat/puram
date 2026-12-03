@@ -1,7 +1,11 @@
 {
   inputs,
+
   flakeCfg,
+
   targetCfgs,
+
+  libAgam,
 }:
 let
   pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";
@@ -59,6 +63,8 @@ let
               targetCfg
 
               targetCfgs
+
+              libAgam
               ;
           };
         }).targets.${name};

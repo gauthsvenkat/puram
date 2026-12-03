@@ -1,43 +1,23 @@
-{ targetCfg, ... }:
+{
+  targetCfg,
+
+  lib,
+  libAgam,
+  ...
+}:
 let
   inherit (targetCfg) ports wunlock;
 in
 {
-  uci.settings = {
-    network = {
-      device = [
-        {
-          name = "br-wunlock";
-          type = "bridge";
-        }
-      ];
-
-      interface."wunlock" = {
-        device = "br-wunlock";
-        proto = "static";
-        ipaddr = [ "${wunlock.ip}/24" ];
-      };
-    };
-
-    dhcp.dhcp."wunlock" = {
-      interface = "wunlock";
+  uci.settings = lib.mkMerge [
+    (libAgam.mkUciSegment {
+      name = "wunlock";
+      inherit (wunlock) ip;
       leasetime = "5m";
-      start = 100;
-      limit = 150;
-    };
-
-    firewall = {
-      zone = [
-        {
-          name = "wunlock";
-          network = [ "wunlock" ];
-          input = "REJECT";
-          output = "REJECT";
-          forward = "REJECT";
-        }
-      ];
-
-      rule = [
+      output = "REJECT";
+    })
+    {
+      firewall.rule = [
         {
           name = "Allow-Wunlock-DHCP";
           src = "wunlock";
@@ -60,18 +40,18 @@ in
           target = "ACCEPT";
         }
       ];
-    };
 
-    wireless.wifi-iface."wunlock_radio1" = {
-      disabled = false;
-      device = "radio1"; # The 5 GHz radio.
-      mode = "ap";
-      network = "wunlock";
-      inherit (wunlock) ssid;
-      encryption = "psk2";
-      key = wunlock.psk;
-      hidden = true;
-      isolate = true;
-    };
-  };
+      wireless.wifi-iface."wunlock_radio1" = {
+        disabled = false;
+        device = "radio1"; # The 5 GHz radio.
+        mode = "ap";
+        network = "wunlock";
+        inherit (wunlock) ssid;
+        encryption = "psk2";
+        key = wunlock.psk;
+        hidden = true;
+        isolate = true;
+      };
+    }
+  ];
 }

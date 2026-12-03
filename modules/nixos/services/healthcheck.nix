@@ -3,6 +3,7 @@
 
   config,
   lib,
+  libAgam,
   pkgs,
   ...
 }:
@@ -12,9 +13,9 @@ let
   pingUrlKey = "${hostname}_healthchecks_ping_url";
 in
 {
-  sops.secrets."healthchecks/${pingUrlKey}" = {
-    sopsFile = ../../../secrets/healthchecks.yaml;
-    key = pingUrlKey;
+  sops.secrets = libAgam.mkSopsSecrets {
+    file = ../../../secrets/healthchecks.yaml;
+    keys = [ pingUrlKey ];
   };
 
   systemd = {

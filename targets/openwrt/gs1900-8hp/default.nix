@@ -2,6 +2,8 @@
   flakeCfg,
   openwrtCfg,
   targetCfg,
+
+  libAgam,
   ...
 }:
 let
@@ -9,7 +11,15 @@ let
 in
 {
   openwrt.${hostname} = {
-    _module.args = { inherit flakeCfg openwrtCfg targetCfg; };
+    _module.args = {
+      inherit
+        flakeCfg
+        openwrtCfg
+        targetCfg
+
+        libAgam
+        ;
+    };
 
     imports = [
       ../../../bases/openwrt/switch.nix

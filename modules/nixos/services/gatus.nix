@@ -3,6 +3,7 @@
   targetCfg,
 
   config,
+  libAgam,
   ...
 }:
 let
@@ -12,16 +13,15 @@ let
 in
 {
   sops = {
-    secrets = {
-      "gatus/pocket_id_gatus_client_secret" = {
-        sopsFile = ../../../secrets/gatus.yaml;
-        key = "pocket_id_gatus_client_secret";
+    secrets =
+      libAgam.mkSopsSecrets {
+        file = ../../../secrets/gatus.yaml;
+        keys = [ "pocket_id_gatus_client_secret" ];
+      }
+      // libAgam.mkSopsSecrets {
+        file = ../../../secrets/ntfy.yaml;
+        keys = [ "ntfy_gatus_access_token" ];
       };
-      "ntfy/ntfy_gatus_access_token" = {
-        sopsFile = ../../../secrets/ntfy.yaml;
-        key = "ntfy_gatus_access_token";
-      };
-    };
     templates."gatus_env" = {
       content = ''
         GATUS_OIDC_CLIENT_SECRET=${sops.placeholder."gatus/pocket_id_gatus_client_secret"}

@@ -3,6 +3,7 @@
   targetCfg,
 
   config,
+  libAgam,
   ...
 }:
 let
@@ -11,21 +12,14 @@ let
   inherit (config.sops) secrets;
 in
 {
-  sops.secrets =
-    let
-      sopsFile = ../../../secrets/pocket-id.yaml;
-      restartUnits = [ "oauth2-proxy.service" ];
-    in
-    {
-      "pocket-id/oauth2_proxy_cookie_secret" = {
-        inherit restartUnits sopsFile;
-        key = "oauth2_proxy_cookie_secret";
-      };
-      "pocket-id/pocket_id_oauth2_proxy_client_secret" = {
-        inherit restartUnits sopsFile;
-        key = "pocket_id_oauth2_proxy_client_secret";
-      };
-    };
+  sops.secrets = libAgam.mkSopsSecrets {
+    file = ../../../secrets/pocket-id.yaml;
+    keys = [
+      "oauth2_proxy_cookie_secret"
+      "pocket_id_oauth2_proxy_client_secret"
+    ];
+    options.restartUnits = [ "oauth2-proxy.service" ];
+  };
 
   # See https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview
   # for more context on the following settings.

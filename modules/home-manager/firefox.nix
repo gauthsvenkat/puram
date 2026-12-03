@@ -1,4 +1,9 @@
-{ flakeCfg, ... }:
+{
+  flakeCfg,
+
+  libAgam,
+  ...
+}:
 let
   inherit (flakeCfg) domains;
 in
@@ -7,37 +12,23 @@ in
     enable = true;
 
     policies = {
-      Bookmarks =
-        let
-          mkToolbar = Title: URL: {
-            inherit Title URL;
-            Placement = "toolbar";
-          };
-        in
-        [
-          (mkToolbar "Calendar" "https://calendar.google.com/calendar/u/0/r")
-          (mkToolbar "Claude" "https://claude.ai/new")
-          (mkToolbar "Gmail" "https://mail.google.com/mail/u/0/#inbox")
-          (mkToolbar "Homepage" "https://homepage.${domains.apex}/")
-          (mkToolbar "NixOS Packages" "https://search.nixos.org/packages")
-        ];
+      Bookmarks = [
+        (libAgam.mkFirefoxBookmark "Calendar" "https://calendar.google.com/calendar/u/0/r")
+        (libAgam.mkFirefoxBookmark "Claude" "https://claude.ai/new")
+        (libAgam.mkFirefoxBookmark "Gmail" "https://mail.google.com/mail/u/0/#inbox")
+        (libAgam.mkFirefoxBookmark "Homepage" "https://homepage.${domains.apex}/")
+        (libAgam.mkFirefoxBookmark "NixOS Packages" "https://search.nixos.org/packages")
+      ];
 
-      ExtensionSettings =
-        let
-          amo = slug: {
-            install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
-            installation_mode = "force_installed";
-          };
-        in
-        {
-          "addon@darkreader.org" = amo "darkreader";
-          "harper@writewithharper.com" = amo "private-grammar-checker-harper";
-          "sponsorBlocker@ajay.app" = amo "sponsorblock";
-          "uBlock0@raymondhill.net" = amo "ublock-origin";
-          "{036a55b4-5e72-4d05-a06c-cba2dfcc134a}" = amo "traduzir-paginas-web";
-          "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" = amo "return-youtube-dislikes";
-          "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = amo "vimium-ff";
-        };
+      ExtensionSettings = {
+        "addon@darkreader.org" = libAgam.mkFirefoxExtension "darkreader";
+        "harper@writewithharper.com" = libAgam.mkFirefoxExtension "private-grammar-checker-harper";
+        "sponsorBlocker@ajay.app" = libAgam.mkFirefoxExtension "sponsorblock";
+        "uBlock0@raymondhill.net" = libAgam.mkFirefoxExtension "ublock-origin";
+        "{036a55b4-5e72-4d05-a06c-cba2dfcc134a}" = libAgam.mkFirefoxExtension "traduzir-paginas-web";
+        "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" = libAgam.mkFirefoxExtension "return-youtube-dislikes";
+        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = libAgam.mkFirefoxExtension "vimium-ff";
+      };
     };
 
     profiles.default = {

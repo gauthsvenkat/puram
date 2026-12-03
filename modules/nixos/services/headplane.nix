@@ -3,6 +3,7 @@
   targetCfg,
 
   config,
+  libAgam,
   ...
 }:
 let
@@ -12,28 +13,18 @@ let
   inherit (config.services.headscale) user;
 in
 {
-  sops.secrets =
-    let
+  sops.secrets = libAgam.mkSopsSecrets {
+    file = ../../../secrets/headscale.yaml;
+    keys = [
+      "headplane_cookie_secret"
+      "headscale_headplane_api_key"
+      "pocket_id_headplane_client_secret"
+    ];
+    options = {
       owner = user;
       restartUnits = [ "headplane.service" ];
-    in
-    {
-      "headscale/headplane_cookie_secret" = {
-        sopsFile = ../../../secrets/headscale.yaml;
-        key = "headplane_cookie_secret";
-        inherit owner restartUnits;
-      };
-      "headscale/headscale_headplane_api_key" = {
-        sopsFile = ../../../secrets/headscale.yaml;
-        key = "headscale_headplane_api_key";
-        inherit owner restartUnits;
-      };
-      "headscale/pocket_id_headplane_client_secret" = {
-        sopsFile = ../../../secrets/headscale.yaml;
-        key = "pocket_id_headplane_client_secret";
-        inherit owner restartUnits;
-      };
     };
+  };
 
   services.headplane = {
     enable = true;

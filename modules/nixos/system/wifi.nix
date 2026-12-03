@@ -1,23 +1,16 @@
-{ config, ... }:
+{ config, libAgam, ... }:
 let
   inherit (config) sops;
 in
 {
   sops = {
-    secrets =
-      let
-        sopsFile = ../../../secrets/wifi.yaml;
-      in
-      {
-        "wifi/home_wifi_psk" = {
-          inherit sopsFile;
-          key = "home_wifi_psk";
-        };
-        "wifi/home_wifi_ssid" = {
-          inherit sopsFile;
-          key = "home_wifi_ssid";
-        };
-      };
+    secrets = libAgam.mkSopsSecrets {
+      file = ../../../secrets/wifi.yaml;
+      keys = [
+        "home_wifi_psk"
+        "home_wifi_ssid"
+      ];
+    };
     templates."wifi_env" = {
       content = ''
         WIFI_SSID=${sops.placeholder."wifi/home_wifi_ssid"}

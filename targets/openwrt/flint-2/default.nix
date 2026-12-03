@@ -4,6 +4,8 @@
   targetCfg,
 
   targetCfgs,
+
+  libAgam,
 }:
 let
   inherit (targetCfg) hostname;
@@ -17,6 +19,8 @@ in
         targetCfg
 
         targetCfgs
+
+        libAgam
         ;
     };
 

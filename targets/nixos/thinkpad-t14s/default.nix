@@ -2,6 +2,7 @@
   targetCfg,
 
   lib,
+  libAgam,
   pkgs,
   ...
 }:
@@ -52,25 +53,16 @@ in
 
     programs = {
       firefox.policies = {
-        Bookmarks =
-          let
-            mkToolbar = Title: URL: {
-              inherit Title URL;
-              Placement = "toolbar";
-            };
-          in
-          lib.mkAfter [
-            (mkToolbar "GitLab" "https://gitlab.com/")
-            (mkToolbar "Vault" "https://vault.work.example/ui/")
-            (mkToolbar "Jira" "https://work.atlassian.net/jira/software/projects/WORK/boards/1")
-            (mkToolbar "ArgoCD" "https://argocd.work.example/applications?proj=work-services")
-            (mkToolbar "Cloud console" "https://console.cloud.google.com/welcome?project=work-project")
-          ];
+        Bookmarks = lib.mkAfter [
+          (libAgam.mkFirefoxBookmark "GitLab" "https://gitlab.com/")
+          (libAgam.mkFirefoxBookmark "Vault" "https://vault.work.example/ui/")
+          (libAgam.mkFirefoxBookmark "Jira" "https://work.atlassian.net/jira/software/projects/WORK/boards/1")
+          (libAgam.mkFirefoxBookmark "ArgoCD" "https://argocd.work.example/applications?proj=work-services")
+          (libAgam.mkFirefoxBookmark "Cloud console" "https://console.cloud.google.com/welcome?project=work-project")
+        ];
 
-        ExtensionSettings."{d634138d-c276-4fc8-924b-40a0ea21d284}" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/1password-x-password-manager/latest.xpi";
-          installation_mode = "force_installed";
-        };
+        ExtensionSettings."{d634138d-c276-4fc8-924b-40a0ea21d284}" =
+          libAgam.mkFirefoxExtension "1password-x-password-manager";
       };
 
       starship.settings.gcloud.disabled = true;

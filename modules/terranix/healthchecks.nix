@@ -1,8 +1,12 @@
-{ targetCfgs, lib, ... }:
+{
+  targetCfgs,
+
+  lib,
+  libAgam,
+  ...
+}:
 let
-  # filterAttrs :: (hostname::String -> targetCfg -> Bool) -> { hostname::String -> targetCfg } -> { hostname::String -> targetCfg }
-  # :: { hostname::String -> targetCfg }, hosts with a healthcheck
-  monitoredCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? healthcheck) targetCfgs.nixos;
+  monitoredCfgs = libAgam.targetCfgsWith "healthcheck" targetCfgs.nixos;
   # attrNames :: { hostname::String -> targetCfg } -> [ hostname::String ]
   hostnames = lib.attrNames monitoredCfgs;
 in

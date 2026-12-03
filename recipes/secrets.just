@@ -1,39 +1,41 @@
 set working-directory := '..'
 
-private-dir := '''
-    set -euo pipefail
-    umask 077
-    dir=$XDG_RUNTIME_DIR/tracker-tls
-    mkdir -p "$dir"
-'''
+edit file:
+    sops edit {{ file }}
 
-edit name="homeserver":
-    sops edit secrets/{{ name }}.yaml
-
-view name="homeserver":
-    sops decrypt secrets/{{ name }}.yaml
+view file:
+    sops decrypt {{ file }}
 
 rekey:
     #!/usr/bin/env bash
     set -euo pipefail
     for f in secrets/*.yaml; do sops updatekeys --yes "$f"; done
 
-copy name:
+copy file:
     #!/usr/bin/env bash
     set -euo pipefail
-    json=$(just terranix::tf output -json {{ name }})
+    json=$(just terranix::tf output -json {{ file_stem(file) }})
     keys=$(jq --raw-output 'keys[]' <<<"$json")
     for key in $keys; do
       jq ".$key" <<<"$json" |
-        sops set --value-stdin secrets/{{ name }}.yaml "[\"$key\"]"
+        sops set --value-stdin {{ file }} "[\"$key\"]"
     done
 
-rotate address name: && (copy name)
+rotate address file: && (copy file)
     just terranix::tf apply -replace={{ address }}
 
 [private]
-set-file name key file:
-    jq --raw-input --slurp . "{{ file }}" | sops set --value-stdin secrets/{{ name }}.yaml '["{{ key }}"]'
+set-file file key value-file:
+    jq --raw-input --slurp . "{{ value-file }}" | sops set --value-stdin {{ file }} '["{{ key }}"]'
+
+private-dir := '''
+    set -euo pipefail
+    umask 077
+    dir=$XDG_RUNTIME_DIR/tracker-tls
+    mkdir -p "$dir"
+'''
+gps-ca-secrets := 'secrets/gps-ca.yaml'
+traccar-secrets := 'secrets/traccar.yaml'
 
 create-gps-ca: && renew-gps-cert
     #!/usr/bin/env bash
@@ -46,8 +48,8 @@ create-gps-ca: && renew-gps-cert
 
     jq --null-input --rawfile key "$dir/root.key" --rawfile crt "$dir/root.crt" \
       '{root_ca_key: $key, root_ca_crt: $crt}' |
-      sops encrypt --filename-override secrets/gps-ca.yaml \
-        --input-type json --output-type yaml --output secrets/gps-ca.yaml
+      sops encrypt --filename-override {{ gps-ca-secrets }} \
+        --input-type json --output-type yaml --output {{ gps-ca-secrets }}
 
 renew-gps-cert:
     #!/usr/bin/env bash
@@ -55,8 +57,8 @@ renew-gps-cert:
 
     fqdn=gps.example.com
 
-    sops decrypt --extract '["root_ca_key"]' secrets/gps-ca.yaml > "$dir/root.key"
-    sops decrypt --extract '["root_ca_crt"]' secrets/gps-ca.yaml > "$dir/root.crt"
+    sops decrypt --extract '["root_ca_key"]' {{ gps-ca-secrets }} > "$dir/root.key"
+    sops decrypt --extract '["root_ca_crt"]' {{ gps-ca-secrets }} > "$dir/root.crt"
 
     openssl req -x509 -newkey rsa:2048 -noenc -days 365 \
       -CA "$dir/root.crt" -CAkey "$dir/root.key" \
@@ -66,8 +68,8 @@ renew-gps-cert:
       -addext "keyUsage=critical,digitalSignature,keyEncipherment" \
       -addext "extendedKeyUsage=serverAuth"
 
-    just secrets::set-file traccar gps_tls_key "$dir/gps.key"
-    just secrets::set-file traccar gps_tls_crt "$dir/gps.crt"
+    just secrets::set-file {{ traccar-secrets }} gps_tls_key "$dir/gps.key"
+    just secrets::set-file {{ traccar-secrets }} gps_tls_crt "$dir/gps.crt"
 
 create-tracker-cert:
     #!/usr/bin/env bash
@@ -80,6 +82,6 @@ create-tracker-cert:
       -addext "extendedKeyUsage=clientAuth"
 
     # Extract gps's root CA certificate to make it easier to copy to the tracker.
-    sops decrypt --extract '["root_ca_crt"]' secrets/gps-ca.yaml > "$dir/root.crt"
+    sops decrypt --extract '["root_ca_crt"]' {{ gps-ca-secrets }} > "$dir/root.crt"
 
-    just secrets::set-file traccar tracker_tls_crt "$dir/tracker.crt"
+    just secrets::set-file {{ traccar-secrets }} tracker_tls_crt "$dir/tracker.crt"

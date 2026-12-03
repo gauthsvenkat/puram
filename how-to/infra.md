@@ -36,7 +36,7 @@ Then `just tf apply`. tofu creates its own Scaleway and OCI credentials; copy th
 
 Every key tofu creates has a sensitive output. A new key needs one too.
 
-1. `just secrets rotate <address> <file>` replaces the key, then copies the output's keys into `secrets/<file>.yaml`. The old key stops working here; hosts that use it fail until the next step.
+1. `just secrets rotate <address> secrets/<file>.yaml` replaces the key, then copies the `<file>` output's keys into that file. The old key stops working here; hosts that use it fail until the next step.
 2. Deploy the host that reads the key: `just nixos deploy <host>`.
 
 > [!NOTE]

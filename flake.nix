@@ -64,6 +64,7 @@
     { nixpkgs, ... }@inputs:
     let
       inherit (nixpkgs) lib;
+      libAgam = import ./lib.nix { inherit lib; };
 
       platforms = [
         "nixos"
@@ -138,31 +139,31 @@
               callbackUrl = "https://${fqdns.gatus}/authorization-code/callback";
               allowedGroups = [ adminGroup ];
               pkce = false;
-              secretsFile = "gatus";
+              secretsFile = ./secrets/gatus.yaml;
             };
             headplane = {
               callbackUrl = "https://${fqdns.headplane}/admin/oidc/callback";
               allowedGroups = [ adminGroup ];
               pkce = true;
-              secretsFile = "headscale";
+              secretsFile = ./secrets/headscale.yaml;
             };
             headscale = {
               callbackUrl = "https://${fqdns.headscale}/oidc/callback";
               allowedGroups = [ ];
               pkce = true;
-              secretsFile = "headscale";
+              secretsFile = ./secrets/headscale.yaml;
             };
             oauth2-proxy = {
               callbackUrl = "https://${fqdns.auth}/oauth2/callback";
               allowedGroups = [ adminGroup ];
               pkce = true;
-              secretsFile = "pocket-id";
+              secretsFile = ./secrets/pocket-id.yaml;
             };
             traccar = {
               callbackUrl = "https://${fqdns.traccar}/api/session/openid/callback";
               allowedGroups = [ adminGroup ];
               pkce = false;
-              secretsFile = "traccar";
+              secretsFile = ./secrets/traccar.yaml;
             };
           };
         };
@@ -183,8 +184,12 @@
         import ./flake/${platform}.nix {
           inherit
             inputs
+
             flakeCfg
+
             targetCfgs
+
+            libAgam
             ;
         }
       ) platforms;

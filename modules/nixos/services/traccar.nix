@@ -3,6 +3,7 @@
   targetCfg,
 
   config,
+  libAgam,
   ...
 }:
 let
@@ -16,27 +17,20 @@ let
 in
 {
   sops = {
-    secrets = {
-      "traccar/gps_tls_crt" = {
-        sopsFile = ../../../secrets/traccar.yaml;
-        key = "gps_tls_crt";
-        restartUnits = [ "ghostunnel-server-traccar-teltonika.service" ];
+    secrets =
+      libAgam.mkSopsSecrets {
+        file = ../../../secrets/traccar.yaml;
+        keys = [
+          "gps_tls_crt"
+          "gps_tls_key"
+          "tracker_tls_crt"
+        ];
+        options.restartUnits = [ "ghostunnel-server-traccar-teltonika.service" ];
+      }
+      // libAgam.mkSopsSecrets {
+        file = ../../../secrets/traccar.yaml;
+        keys = [ "pocket_id_traccar_client_secret" ];
       };
-      "traccar/gps_tls_key" = {
-        sopsFile = ../../../secrets/traccar.yaml;
-        key = "gps_tls_key";
-        restartUnits = [ "ghostunnel-server-traccar-teltonika.service" ];
-      };
-      "traccar/pocket_id_traccar_client_secret" = {
-        sopsFile = ../../../secrets/traccar.yaml;
-        key = "pocket_id_traccar_client_secret";
-      };
-      "traccar/tracker_tls_crt" = {
-        sopsFile = ../../../secrets/traccar.yaml;
-        key = "tracker_tls_crt";
-        restartUnits = [ "ghostunnel-server-traccar-teltonika.service" ];
-      };
-    };
     templates."traccar_env" = {
       content = "OPENID_CLIENT_SECRET=${sops.placeholder."traccar/pocket_id_traccar_client_secret"}\n";
       restartUnits = [ "traccar.service" ];

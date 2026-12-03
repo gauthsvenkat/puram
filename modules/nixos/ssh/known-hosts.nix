@@ -4,13 +4,12 @@
   targetCfgs,
 
   lib,
+  libAgam,
   ...
 }:
 let
   inherit (flakeCfg) domains;
-  # filterAttrs :: (hostname::String -> targetCfg -> Bool) -> { hostname::String -> targetCfg } -> { hostname::String -> targetCfg }
-  # :: { hostname::String -> targetCfg }, hosts with an sshHostKey
-  serverCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? sshHostKey) targetCfgs.nixos;
+  serverCfgs = libAgam.targetCfgsWith "sshHostKey" targetCfgs.nixos;
 in
 {
   # mapAttrs :: (hostname::String -> targetCfg -> knownHost) -> { hostname::String -> targetCfg } -> { hostname::String -> knownHost }

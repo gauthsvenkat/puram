@@ -38,6 +38,7 @@ serverCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? sshHostKey) targetCfgs.n
 ## Comments
 
 - No comments that only repeat the code.
+- Each function in [`lib.nix`](./lib.nix) gets a one-line comment above its type comment that says, in plain words, what it is for.
 - Tags only for actionable items: `TODO:` work left to do, `HACK:` workaround for an upstream problem (remove when fixed), `NOTE:` something significant to know before a related action, e.g. changing the code or running a step. Other comments have no tag.
 - Backticks around code references: options, attributes, systemd directives, env vars, paths, commands, file modes. Literal values as the code writes them (`` `"pppoe"` ``). Product and package names stay plain.
 - Option paths as they read in the enclosing block (`zfs.forceImportRoot` inside `boot = { ... }`).
@@ -84,9 +85,9 @@ serverCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? sshHostKey) targetCfgs.n
 - Bare `inherit foo bar;` is only for re-exporting names already bound in the enclosing scope.
 - `lib.getExe pkg` inline at the call site rather than `inherit (lib) getExe;`, unless `getExe` is used 2+ times in the file.
 - `with` is allowed only inside package list literals (`with pkgs; [ ... ]`). Never `with lib;` or `with config;`.
-- `rec { ... }` only in Cfg definitions (`targetCfg.nix`, `flakeCfg`, `<platform>Cfg`), where fields derive from each other; elsewhere, helpers are `let` bindings.
+- `rec { ... }` is fine where fields derive from each other; mind infinite recursion, e.g. a field that refers to itself.
 - Function arguments use destructuring with `...`, no `@args`.
-- Function arguments, and the `inherit` lists that pass them on (`specialArgs`, `_module.args`, `extraArgs`), are grouped in this order: `inputs`; the Cfgs, broadest first (`flakeCfg`, `<platform>Cfg`, `targetCfg`); `targetCfgs`; module-system arguments (`config`, `lib`, `pkgs`, ...). A blank line separates the groups, unless every group has a single item.
+- Function arguments, and the `inherit` lists that pass them on (`specialArgs`, `_module.args`, `extraArgs`), are grouped in this order: `inputs`; the Cfgs, broadest first (`flakeCfg`, `<platform>Cfg`, `targetCfg`); `targetCfgs`; module-system arguments (`config`, `lib`, `libAgam`, `pkgs`, ...). A blank line separates the groups, unless every group has a single item.
   ```nix
   {
     inputs,

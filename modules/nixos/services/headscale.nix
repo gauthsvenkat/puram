@@ -6,6 +6,7 @@
 
   config,
   lib,
+  libAgam,
   pkgs,
   ...
 }:
@@ -23,23 +24,17 @@ let
   owner = "${username}@";
 in
 {
-  sops.secrets =
-    let
+  sops.secrets = libAgam.mkSopsSecrets {
+    file = ../../../secrets/headscale.yaml;
+    keys = [
+      "headscale_noise_private_key"
+      "pocket_id_headscale_client_secret"
+    ];
+    options = {
       owner = cfg.user;
       restartUnits = [ "headscale.service" ];
-    in
-    {
-      "headscale/headscale_noise_private_key" = {
-        sopsFile = ../../../secrets/headscale.yaml;
-        key = "headscale_noise_private_key";
-        inherit owner restartUnits;
-      };
-      "headscale/pocket_id_headscale_client_secret" = {
-        sopsFile = ../../../secrets/headscale.yaml;
-        key = "pocket_id_headscale_client_secret";
-        inherit owner restartUnits;
-      };
     };
+  };
 
   services = {
     headscale = {

@@ -3,6 +3,7 @@
 
   config,
   lib,
+  libAgam,
   ...
 }:
 let
@@ -18,26 +19,18 @@ in
   sops = {
     secrets =
       let
-        headscaleFile = ../../../secrets/headscale.yaml;
-        pocketIdFile = ../../../secrets/pocket-id.yaml;
+        keys = [
+          "scaleway_access_key"
+          "scaleway_secret_key"
+        ];
       in
-      {
-        "headscale/scaleway_access_key" = {
-          sopsFile = headscaleFile;
-          key = "scaleway_access_key";
-        };
-        "headscale/scaleway_secret_key" = {
-          sopsFile = headscaleFile;
-          key = "scaleway_secret_key";
-        };
-        "pocket-id/scaleway_access_key" = {
-          sopsFile = pocketIdFile;
-          key = "scaleway_access_key";
-        };
-        "pocket-id/scaleway_secret_key" = {
-          sopsFile = pocketIdFile;
-          key = "scaleway_secret_key";
-        };
+      libAgam.mkSopsSecrets {
+        file = ../../../secrets/headscale.yaml;
+        inherit keys;
+      }
+      // libAgam.mkSopsSecrets {
+        file = ../../../secrets/pocket-id.yaml;
+        inherit keys;
       };
 
     templates = {

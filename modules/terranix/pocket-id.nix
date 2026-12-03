@@ -5,6 +5,7 @@
   targetCfgs,
 
   lib,
+  libAgam,
   ...
 }:
 let
@@ -62,12 +63,12 @@ in
   };
 
   # foldlAttrs :: (outputs -> clientId::String -> client -> outputs) -> outputs -> { clientId::String -> client } -> outputs
-  #   where outputs = { secretsFile::String -> { value :: { key::String -> clientSecret::String }; sensitive :: Bool } }
+  #   where outputs = { fileStem::String -> { value :: { key::String -> clientSecret::String }; sensitive :: Bool } }
   output =
     lib.foldlAttrs (
       outputs: clientId: client:
       lib.recursiveUpdate outputs {
-        ${client.secretsFile} = {
+        ${libAgam.sopsFileStem client.secretsFile} = {
           value."pocket_id_${lib.replaceStrings [ "-" ] [ "_" ] clientId}_client_secret" =
             lib.tf.ref "pocketid_client.${clientId}.client_secret";
           sensitive = true;

@@ -1,4 +1,10 @@
-{ flakeCfg, targetCfg, ... }:
+{
+  flakeCfg,
+  targetCfg,
+
+  libAgam,
+  ...
+}:
 let
   inherit (flakeCfg) fqdns;
   inherit (targetCfg) headnetPrefixes ports;
@@ -34,13 +40,9 @@ in
       }
       respond 404
     '';
-    ${fqdns.headplane}.extraConfig = ''
-      @headnet remote_ip ${headnetPrefixes.v4} ${headnetPrefixes.v6}
-      handle @headnet {
-        redir / /admin/
-        reverse_proxy 127.0.0.1:${toString ports.headplane}
-      }
-      respond 404
+    ${fqdns.headplane}.extraConfig = libAgam.mkHeadnetOnly headnetPrefixes ''
+      redir / /admin/
+      reverse_proxy 127.0.0.1:${toString ports.headplane}
     '';
   };
 }

@@ -21,6 +21,7 @@ The organization was originally inspired by the [polylith](https://polylith.gitb
 - [bases](./bases/): glue that imports related `modules/` and adds config shared by one or more `targets/`, e.g. a [niri workstation](./bases/nixos/niri.nix) or a [server](./bases/nixos/server.nix).
 - [targets](./targets/): are the deployable units, corresponding to my machines, network devices and external infrastructure. Each one imports one or more bases and declares its own options in its `targetCfg.nix`.
 - [flake](./flake/): turn the targets into flake outputs, one file per platform, merged in [`flake.nix`](./flake.nix).
+- [lib.nix](./lib.nix): functions shared across platforms, passed to modules as `libAgam`.
 - [assets](./assets/): non-nix files tracked in the repo, e.g. wallpapers and config files.
 - [secrets](./secrets/): contain encrypted secrets, split by who needs them; [`.sops.yaml`](./.sops.yaml) says which host can decrypt which file. Also holds the tofu-encrypted infra state.
 - [how-to](./how-to/)

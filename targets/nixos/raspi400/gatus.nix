@@ -3,6 +3,8 @@
   targetCfg,
 
   targetCfgs,
+
+  libAgam,
   ...
 }:
 let
@@ -13,13 +15,8 @@ let
 in
 {
   services = {
-    caddy.virtualHosts.${fqdns.gatus}.extraConfig = ''
-      @headnet remote_ip ${headnetPrefixes.v4} ${headnetPrefixes.v6}
-      handle @headnet {
-        reverse_proxy 127.0.0.1:${toString ports.gatus}
-      }
-      respond 404
-    '';
+    caddy.virtualHosts.${fqdns.gatus}.extraConfig =
+      libAgam.mkHeadnetOnly headnetPrefixes "reverse_proxy 127.0.0.1:${toString ports.gatus}";
 
     gatus.settings.endpoints =
       let

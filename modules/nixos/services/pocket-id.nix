@@ -3,6 +3,7 @@
   targetCfg,
 
   config,
+  libAgam,
   ...
 }:
 let
@@ -12,21 +13,14 @@ let
   cfg = config.services.pocket-id;
 in
 {
-  sops.secrets =
-    let
-      sopsFile = ../../../secrets/pocket-id.yaml;
-      restartUnits = [ "pocket-id.service" ];
-    in
-    {
-      "pocket-id/pocket_id_encryption_key" = {
-        inherit restartUnits sopsFile;
-        key = "pocket_id_encryption_key";
-      };
-      "pocket-id/pocket_id_static_api_key" = {
-        inherit restartUnits sopsFile;
-        key = "pocket_id_static_api_key";
-      };
-    };
+  sops.secrets = libAgam.mkSopsSecrets {
+    file = ../../../secrets/pocket-id.yaml;
+    keys = [
+      "pocket_id_encryption_key"
+      "pocket_id_static_api_key"
+    ];
+    options.restartUnits = [ "pocket-id.service" ];
+  };
 
   services.pocket-id = {
     enable = true;

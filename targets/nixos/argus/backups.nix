@@ -3,6 +3,7 @@
 
   config,
   lib,
+  libAgam,
   pkgs,
   ...
 }:
@@ -15,24 +16,14 @@ let
 in
 {
   sops = {
-    secrets =
-      let
-        sopsFile = ../../../secrets/traccar.yaml;
-      in
-      {
-        "traccar/pgbackrest_cipher_pass" = {
-          inherit sopsFile;
-          key = "pgbackrest_cipher_pass";
-        };
-        "traccar/scaleway_access_key" = {
-          inherit sopsFile;
-          key = "scaleway_access_key";
-        };
-        "traccar/scaleway_secret_key" = {
-          inherit sopsFile;
-          key = "scaleway_secret_key";
-        };
-      };
+    secrets = libAgam.mkSopsSecrets {
+      file = ../../../secrets/traccar.yaml;
+      keys = [
+        "pgbackrest_cipher_pass"
+        "scaleway_access_key"
+        "scaleway_secret_key"
+      ];
+    };
 
     templates."pgbackrest_conf" = {
       content = ''

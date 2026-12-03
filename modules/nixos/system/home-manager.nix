@@ -2,6 +2,8 @@
   flakeCfg,
   nixosCfg,
   targetCfg,
+
+  libAgam,
   ...
 }:
 let
@@ -12,7 +14,12 @@ in
     backupFileExtension = "backup";
 
     extraSpecialArgs = {
-      inherit flakeCfg targetCfg;
+      inherit
+        flakeCfg
+        targetCfg
+
+        libAgam
+        ;
     };
 
     useGlobalPkgs = true;

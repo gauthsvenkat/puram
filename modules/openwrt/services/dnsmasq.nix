@@ -5,6 +5,7 @@
   targetCfgs,
 
   lib,
+  libAgam,
   ...
 }:
 let
@@ -20,9 +21,7 @@ let
       domains.oci
     ]
   );
-  # filterAttrs :: (hostname::String -> targetCfg -> Bool) -> { hostname::String -> targetCfg } -> { hostname::String -> targetCfg }
-  # :: { hostname::String -> targetCfg }, hosts with a LAN address
-  lanCfgs = lib.filterAttrs (_: hostCfg: hostCfg ? addresses.lan) targetCfgs.nixos;
+  lanCfgs = libAgam.targetCfgsWith "addresses.lan" targetCfgs.nixos;
 in
 {
   uci.settings.dhcp = {

@@ -5,15 +5,14 @@
   targetCfgs,
 
   lib,
+  libAgam,
   ...
 }:
 let
   inherit (flakeCfg) domains;
   inherit (targetCfg) username;
   networkDeviceCfgs = targetCfgs.openwrt;
-  # filterAttrs :: (hostname::String -> targetCfg -> Bool) -> { hostname::String -> targetCfg } -> { hostname::String -> targetCfg }
-  # :: { hostname::String -> targetCfg }, hosts with an sshHostKey
-  serverCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? sshHostKey) targetCfgs.nixos;
+  serverCfgs = libAgam.targetCfgsWith "sshHostKey" targetCfgs.nixos;
 in
 {
   home-manager.users.${username}.programs.ssh.settings =

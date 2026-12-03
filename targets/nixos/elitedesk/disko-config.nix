@@ -1,34 +1,14 @@
-{ inputs, ... }:
+{ inputs, libAgam, ... }:
 {
   imports = [ inputs.disko.nixosModules.disko ];
 
-  disko.devices = {
-    disk."main" = {
-      device = "/dev/sda";
-      type = "disk";
-      content = {
-        type = "gpt";
-        partitions = {
-          "ESP" = {
-            type = "EF00";
-            size = "500M";
-            content = {
-              type = "filesystem";
-              format = "vfat";
-              mountpoint = "/boot";
-              mountOptions = [ "umask=0077" ];
-            };
-          };
-          "root" = {
-            size = "100%";
-            content = {
-              type = "filesystem";
-              format = "ext4";
-              mountpoint = "/";
-            };
-          };
-        };
-      };
+  disko.devices.disk."main" = libAgam.mkSimpleBootDisk {
+    device = "/dev/sda";
+    espSize = "500M";
+    content = {
+      type = "filesystem";
+      format = "ext4";
+      mountpoint = "/";
     };
   };
 }

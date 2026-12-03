@@ -5,6 +5,7 @@
   targetCfgs,
 
   lib,
+  libAgam,
   ...
 }:
 let
@@ -13,9 +14,7 @@ let
   inherit (targetCfg.oci) tenancyOcid;
   stunPort = targetCfgs.nixos."sentinel".ports.headscale-stun;
   teltonikaPort = targetCfgs.nixos."argus".ports.traccar-teltonika-tls;
-  # filterAttrs :: (hostname::String -> targetCfg -> Bool) -> { hostname::String -> targetCfg } -> { hostname::String -> targetCfg }
-  # :: { hostname::String -> targetCfg }, hosts with an `addresses.vcn`
-  instanceCfgs = lib.filterAttrs (_: targetCfg: targetCfg ? addresses.vcn) targetCfgs.nixos;
+  instanceCfgs = libAgam.targetCfgsWith "addresses.vcn" targetCfgs.nixos;
 in
 {
   variable = {

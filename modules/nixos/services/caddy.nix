@@ -1,5 +1,6 @@
 {
   config,
+  libAgam,
   pkgs,
   ...
 }:
@@ -9,9 +10,9 @@ let
 in
 {
   sops = {
-    secrets."dns/cloudflare_dns_token" = {
-      sopsFile = ../../../secrets/dns.yaml;
-      key = "cloudflare_dns_token";
+    secrets = libAgam.mkSopsSecrets {
+      file = ../../../secrets/dns.yaml;
+      keys = [ "cloudflare_dns_token" ];
     };
 
     templates."caddy_env" = {
