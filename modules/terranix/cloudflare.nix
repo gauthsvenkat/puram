@@ -21,6 +21,11 @@ let
   trackerServerIp = targetCfgs.nixos.${servers.tracker}.addresses.headnet;
 in
 {
+  terraform.required_providers.cloudflare = {
+    source = "cloudflare/cloudflare";
+    version = "~> 5.0";
+  };
+
   variable."cloudflare_api_token".sensitive = true;
 
   provider.cloudflare.api_token = lib.tf.ref "var.cloudflare_api_token";
@@ -97,10 +102,10 @@ in
         in
         {
           "${servers.dns}_ipv4" = mkRecord "${servers.dns}.${domains.oci}" "A" (
-            lib.tf.ref "oci_core_public_ip.sentinel.ip_address"
+            lib.tf.ref "oci_core_public_ip.${servers.dns}.ip_address"
           );
           "${servers.dns}_ipv6" = mkRecord "${servers.dns}.${domains.oci}" "AAAA" (
-            lib.tf.ref "data.oci_core_vnic.sentinel.ipv6addresses[0]"
+            lib.tf.ref "data.oci_core_vnic.${servers.dns}.ipv6addresses[0]"
           );
 
           "${servers.tracker}_ipv4" = mkRecord "${servers.tracker}.${domains.oci}" "A" (

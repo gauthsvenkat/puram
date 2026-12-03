@@ -27,6 +27,12 @@ let
   usernames = lib.attrNames users;
 in
 {
+  # TODO: switch to `pocket-id/pocketid` once nixpkgs packages it.
+  terraform.required_providers.pocketid = {
+    source = "trozz/pocketid";
+    version = "~> 2.4";
+  };
+
   variable."pocket_id_static_api_key".sensitive = true;
 
   provider.pocketid = {

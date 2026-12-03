@@ -5,6 +5,7 @@
 Formatting, dead code and statix lints are enforced by the pre-commit hooks.
 
 - kebab-case filenames (e.g., `graphics-drivers.nix`)
+- In a module folder, the core file is `main.nix` where its name would repeat the folder's, e.g. `niri/main.nix`; never `default.nix`, which suggests importing the folder as a whole
 - `lib.*` over `builtins.*` whenever lib re-exports the function (it re-exports most of builtins); `builtins.*` only when lib has no counterpart
 - Binding names show the value's shape: plural for lists (`providerNames`), `…Cfgs` for sets of targetCfgs (`serverCfgs`), `mk…` for builders (`mkNixos`). Pipelines with surprising intermediate types are split into named bindings
 - Dot notation for single-definition attribute sets (e.g., `services.openssh.enable = true;`)

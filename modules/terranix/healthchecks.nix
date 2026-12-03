@@ -11,6 +11,11 @@ let
   hostnames = lib.attrNames monitoredCfgs;
 in
 {
+  terraform.required_providers.healthchecksio = {
+    source = "kristofferahl/healthchecksio";
+    version = "~> 2.3";
+  };
+
   variable."healthchecksio_api_key".sensitive = true;
 
   provider.healthchecksio.api_key = lib.tf.ref "var.healthchecksio_api_key";

@@ -17,6 +17,17 @@ let
   instanceCfgs = libAgam.targetCfgsWith "addresses.vcn" targetCfgs.nixos;
 in
 {
+  terraform.required_providers = {
+    oci = {
+      source = "oracle/oci";
+      version = "~> 9.0";
+    };
+    tls = {
+      source = "hashicorp/tls";
+      version = "~> 4.0";
+    };
+  };
+
   variable = {
     "oci_fingerprint".sensitive = true;
     "oci_private_key".sensitive = true;

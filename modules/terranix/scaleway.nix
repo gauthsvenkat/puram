@@ -13,6 +13,11 @@ let
   apps = lib.attrNames buckets;
 in
 {
+  terraform.required_providers.scaleway = {
+    source = "scaleway/scaleway";
+    version = "~> 2.0";
+  };
+
   variable = {
     "scaleway_access_key".sensitive = true;
     "scaleway_secret_key".sensitive = true;
