@@ -15,7 +15,6 @@ rec {
     interval = 60;
     timeout = 3 * interval;
     grace = interval;
-    guardUrl = "http://127.0.0.1:${toString ports.gatus}/health";
   };
 
   ports.gatus = 8080;

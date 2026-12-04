@@ -27,19 +27,10 @@ in
           "ping_url:${secrets."healthchecks/${pingUrlKey}".path}"
         ];
       };
-      script =
-        let
-          curl = "${lib.getExe pkgs.curl} --fail --silent --show-error --max-time 10";
-          ping = "${curl} --retry 2 --output /dev/null";
-        in
-        ''
-          ping_url=$(< "$CREDENTIALS_DIRECTORY/ping_url")
-          if health=$(${curl} ${healthcheck.guardUrl} 2>&1); then
-            ${ping} "$ping_url"
-          else
-            ${ping} --data-raw "${healthcheck.guardUrl}: $health" "$ping_url/log"
-          fi
-        '';
+      script = ''
+        ${lib.getExe pkgs.curl} --fail --silent --show-error --max-time 10 --retry 2 --output /dev/null \
+          "$(< "$CREDENTIALS_DIRECTORY/ping_url")"
+      '';
     };
 
     timers."healthcheck" = {
