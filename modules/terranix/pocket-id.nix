@@ -49,12 +49,12 @@ in
     pocketid_user = users;
 
     # mapAttrs :: (clientId::String -> client -> resource) -> { clientId::String -> client } -> { clientId::String -> resource }
-    #   where client = { callbackUrl :: String; allowedGroups :: [ group::String ]; pkce :: Bool }
+    #   where client = { callbackUrls :: [ String ]; allowedGroups :: [ group::String ]; pkce :: Bool }
     #         resource = { name, client_id :: String; callback_urls :: [ String ]; pkce_enabled :: Bool; allowed_user_groups :: [ groupId::String ] }
     pocketid_client = lib.mapAttrs (clientId: client: {
       name = clientId;
       client_id = clientId;
-      callback_urls = [ client.callbackUrl ];
+      callback_urls = client.callbackUrls;
       pkce_enabled = client.pkce;
       allowed_user_groups = map (group: lib.tf.ref "pocketid_group.${group}.id") client.allowedGroups;
     }) pocketId.clients;

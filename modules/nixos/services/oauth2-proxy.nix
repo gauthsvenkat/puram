@@ -3,6 +3,7 @@
   targetCfg,
 
   config,
+  lib,
   libAgam,
   ...
 }:
@@ -35,7 +36,7 @@ in
       clientSecretFile = secrets."pocket-id/pocket_id_oauth2_proxy_client_secret".path;
       scope = "openid email profile groups";
       httpAddress = "http://127.0.0.1:${toString ports.oauth2-proxy}";
-      redirectURL = pocketId.clients.oauth2-proxy.callbackUrl;
+      redirectURL = lib.head pocketId.clients.oauth2-proxy.callbackUrls;
       cookie = {
         domain = subdomains;
         secretFile = secrets."pocket-id/oauth2_proxy_cookie_secret".path;

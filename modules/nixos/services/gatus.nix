@@ -3,6 +3,7 @@
   targetCfg,
 
   config,
+  lib,
   libAgam,
   ...
 }:
@@ -43,7 +44,7 @@ in
       };
       security.oidc = {
         issuer-url = "https://${fqdns.pocket-id}";
-        redirect-url = pocketId.clients.gatus.callbackUrl;
+        redirect-url = lib.head pocketId.clients.gatus.callbackUrls;
         client-id = "gatus";
         client-secret = "\${GATUS_OIDC_CLIENT_SECRET}";
         scopes = [ "openid" ];

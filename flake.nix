@@ -136,31 +136,35 @@
           adminGroup = "admins";
           clients = {
             gatus = {
-              callbackUrl = "https://${fqdns.gatus}/authorization-code/callback";
+              callbackUrls = [ "https://${fqdns.gatus}/authorization-code/callback" ];
               allowedGroups = [ adminGroup ];
               pkce = false;
               secretsFile = ./secrets/gatus.yaml;
             };
             headplane = {
-              callbackUrl = "https://${fqdns.headplane}/admin/oidc/callback";
+              callbackUrls = [ "https://${fqdns.headplane}/admin/oidc/callback" ];
               allowedGroups = [ adminGroup ];
               pkce = true;
               secretsFile = ./secrets/headscale.yaml;
             };
             headscale = {
-              callbackUrl = "https://${fqdns.headscale}/oidc/callback";
+              callbackUrls = [ "https://${fqdns.headscale}/oidc/callback" ];
               allowedGroups = [ ];
               pkce = true;
               secretsFile = ./secrets/headscale.yaml;
             };
             oauth2-proxy = {
-              callbackUrl = "https://${fqdns.auth}/oauth2/callback";
+              callbackUrls = [ "https://${fqdns.auth}/oauth2/callback" ];
               allowedGroups = [ adminGroup ];
               pkce = true;
               secretsFile = ./secrets/pocket-id.yaml;
             };
             traccar = {
-              callbackUrl = "https://${fqdns.traccar}/api/session/openid/callback";
+              callbackUrls = [
+                "https://${fqdns.traccar}/api/session/openid/callback"
+                # Following redirect URL is needed for the traccar manager app to work.
+                "org.traccar.manager://api/session/openid/callback"
+              ];
               allowedGroups = [ adminGroup ];
               pkce = false;
               secretsFile = ./secrets/traccar.yaml;
