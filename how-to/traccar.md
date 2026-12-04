@@ -128,6 +128,13 @@ Changes from the factory configuration (firmware 3.7.3), IDs from the [parameter
 
 Parameters can also be changed with [commands](https://wiki.teltonika-gps.com/view/FTC880_SMS/GPRS_Command_List), from Traccar or by SMS.
 
+TODO:
+
+- Shorter sleep timeout (`103`, now 120 min).
+- Jamming off (`1024900`): lot of false alarms.
+- Deep sleep (`102` = 4) for winter?
+- Alerts for power cut and towing.
+
 ### Firmware
 
 Decision (2026-11): keep main firmware 3.7.3 and DTB firmware `FTC880_23_78_16.7.5`; don't press Update in TCT.
