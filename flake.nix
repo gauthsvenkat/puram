@@ -88,7 +88,6 @@
           control = "sentinel";
           dns = "sentinel";
           home = "elitedesk";
-          monitor = "raspi400";
           tracker = "argus";
         };
 
@@ -116,31 +115,19 @@
           adguard = "adguard.${domains.apex}";
           dns = "dns.${domains.apex}";
 
-          gatus = "gatus.${domains.apex}";
-
           gps = "gps.${domains.apex}";
 
           headplane = "headplane.${domains.apex}";
           headscale = "headscale.${domains.apex}";
-
-          ntfy = "ntfy.${domains.apex}";
 
           pocket-id = "id.${domains.apex}";
 
           traccar = "traccar.${domains.apex}";
         };
 
-        ntfy.publishers.gatus.topic = "gatus";
-
         pocketId = rec {
           adminGroup = "admins";
           clients = {
-            gatus = {
-              callbackUrls = [ "https://${fqdns.gatus}/authorization-code/callback" ];
-              allowedGroups = [ adminGroup ];
-              pkce = false;
-              secretsFile = ./secrets/gatus.yaml;
-            };
             headplane = {
               callbackUrls = [ "https://${fqdns.headplane}/admin/oidc/callback" ];
               allowedGroups = [ adminGroup ];

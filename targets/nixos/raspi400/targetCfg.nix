@@ -16,6 +16,4 @@ rec {
     timeout = 3 * interval;
     grace = interval;
   };
-
-  ports.gatus = 8080;
 }
