@@ -8,7 +8,7 @@
   ...
 }:
 let
-  inherit (targetCfg) username;
+  inherit (targetCfg) hostname username;
   persistDir = "/nix/persist";
 in
 {
@@ -18,14 +18,25 @@ in
     ../../../bases/nixos/server.nix
 
     ../../../modules/nixos/services/kanata.nix
+    ../../../modules/nixos/system/clevis.nix
     ../../../modules/nixos/system/wifi.nix
 
     ./disko-config.nix
   ];
 
-  boot.loader = {
-    efi.canTouchEfiVariables = false;
-    systemd-boot.configurationLimit = 2;
+  boot = {
+    initrd = {
+      # The thinkstation's NIC.
+      availableKernelModules = [ "e1000e" ];
+      # Interpolated so the JWE lands in the closure; a bare path is copied from the local flake source, absent on a remote target.
+      clevis.devices."decrypted-${hostname}".secretFile = "${./luks.jwe}";
+      network.ssh.hostKeys = [ "${persistDir}/etc/secrets/initrd/ssh_host_ed25519_key" ];
+    };
+
+    loader = {
+      efi.canTouchEfiVariables = false;
+      systemd-boot.configurationLimit = 2;
+    };
   };
 
   environment = {

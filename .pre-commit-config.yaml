@@ -7,7 +7,7 @@ repos:
     - id: trailing-whitespace
       exclude: ^secrets/
     - id: end-of-file-fixer
-      exclude: ^secrets/
+      exclude: ^secrets/|\.jwe$
     - id: check-merge-conflict
 
 - repo: local
