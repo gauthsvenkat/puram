@@ -4,6 +4,9 @@ keys:
   - &raspi400 age193wrn9e52h2egrwxdqhyg703yqtpnxpec70zkv2gguwqr5ujrg9q873rxg
   - &sandisk-ultra age15np43e2rxrq98vk8yydvt7e9fguksch02a26jvvcaulwpvuvzseqwkwnaz
   - &sentinel age1jsgvxt9ud3xntyw5u2duvhemafy9c8lta5kfakkqul6swqjlns7qr8e0hd
+  - &thinkcentre-1 age18dhwgklas8yq6qwelldsmq7su034r9lys3qqr4x76hgnhjg6q3jsjs89u4
+  - &thinkcentre-2 age1fjf3kc83an765qsmzufehvh7uyua9la4rz70eq0ptwct4hlg2fgqn7r9v6
+  - &thinkcentre-3 age1r2ksferacw2k40ssyue62hg9zk3x6t6zenzg03eg9zeny2femutsjxspwh
   - &thinkpad-t14s age17etuz3nhxz7d7nqxqrdwutr8aatf3de66yf9lptyg2lr47pfvdks2cmsp4
   - &thinkpad-x1-carbon age133h0ltupa6ffzf5jswzvw0e6m2nue74gld6ftn7s8fzhkvtvsgdqemukdk
   - &thinkstation age107286c7r3rjfmpgzuy5rnzsh5pv2hjpfx8hxgaw2yv6sfxy9f50sv2279w
@@ -17,6 +20,9 @@ creation_rules:
         - *raspi400
         - *sandisk-ultra
         - *sentinel
+        - *thinkcentre-1
+        - *thinkcentre-2
+        - *thinkcentre-3
         - *thinkpad-t14s
         - *thinkpad-x1-carbon
         - *thinkstation
