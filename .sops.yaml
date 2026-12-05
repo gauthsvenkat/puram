@@ -6,6 +6,7 @@ keys:
   - &sentinel age1jsgvxt9ud3xntyw5u2duvhemafy9c8lta5kfakkqul6swqjlns7qr8e0hd
   - &thinkpad-t14s age17etuz3nhxz7d7nqxqrdwutr8aatf3de66yf9lptyg2lr47pfvdks2cmsp4
   - &thinkpad-x1-carbon age133h0ltupa6ffzf5jswzvw0e6m2nue74gld6ftn7s8fzhkvtvsgdqemukdk
+  - &thinkstation age107286c7r3rjfmpgzuy5rnzsh5pv2hjpfx8hxgaw2yv6sfxy9f50sv2279w
   - &thunderdome age1nvka08nfv4jtwu4yld86n57rqlh8lyf8a47j7s37ruqw2afcts0qf3mvjx
 creation_rules:
   - path_regex: secrets/user\.yaml$
@@ -18,6 +19,7 @@ creation_rules:
         - *sentinel
         - *thinkpad-t14s
         - *thinkpad-x1-carbon
+        - *thinkstation
         - *thunderdome
 
   - path_regex: secrets/dns\.yaml$

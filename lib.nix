@@ -101,6 +101,47 @@ rec {
       };
     };
 
+  # Lays out a k3s node's disk: a `/boot` ESP, then LUKS (with a second key at `/tmp/clevis.key` for clevis) over an LVM volume group named after the host, with one ext4 LV per entry in `lvSizes`, mounted at `/` for `root` and at `/var/lib/<name>` for the rest.
+  # :: { hostname :: String; device :: String; lvSizes :: { lvName::String -> size::String } } -> devices
+  #   where devices follows disko's schema
+  mkK3sNodeDisk =
+    {
+      hostname,
+      device,
+      lvSizes,
+    }:
+    {
+      disk."main" = mkSimpleBootDisk {
+        inherit device;
+        espSize = "1G";
+        content =
+          mkLuks {
+            inherit hostname;
+            content = {
+              type = "lvm_pv";
+              vg = hostname;
+            };
+          }
+          // {
+            additionalKeyFiles = [ "/tmp/clevis.key" ];
+          };
+      };
+
+      lvm_vg.${hostname} = {
+        type = "lvm_vg";
+        # mapAttrs :: (lvName::String -> size::String -> lv) -> { lvName::String -> size::String } -> { lvName::String -> lv }
+        #   where lv = { size :: String; content :: filesystem }, filesystem follows disko's schema
+        lvs = lib.mapAttrs (lvName: size: {
+          inherit size;
+          content = {
+            type = "filesystem";
+            format = "ext4";
+            mountpoint = if lvName == "root" then "/" else "/var/lib/${lvName}";
+          };
+        }) lvSizes;
+      };
+    };
+
   # Caddy
 
   # Serves a Caddy site only to clients on the headnet; everyone else gets a 404.
