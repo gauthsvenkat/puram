@@ -70,6 +70,10 @@ in
 
   hardware.enableAllHardware = true;
 
+  # nixos-anywhere then installs from this system instead of kexec'ing into its own installer.
+  # https://github.com/nix-community/nixos-anywhere/blob/9874b58/src/get-facts.sh#L11
+  system.nixos.variant_id = "installer";
+
   services = {
     kanata.keyboards."laptop".devices = lib.mkForce [ ];
 
