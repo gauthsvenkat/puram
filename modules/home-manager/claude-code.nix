@@ -29,19 +29,6 @@ in
         env.DISABLE_TELEMETRY = "1";
         theme = "dark";
 
-        permissions = {
-          defaultMode = "auto";
-
-          deny = [
-            "Edit(**/.env*)"
-            "Read(${homeDirectory}/.ssh/**)"
-            "Read(**/.env*)"
-            "Read(**/credentials.json)"
-            "Read(*.key)"
-            "Read(*.pem)"
-          ];
-        };
-
         voice = {
           enabled = true;
           autoSubmit = false;
