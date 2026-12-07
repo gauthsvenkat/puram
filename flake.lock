@@ -162,6 +162,23 @@
         "type": "github"
       }
     },
+    "moergo-zmk": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790846940,
+        "narHash": "sha256-dm/wCNTJblGUdgvFsh5NEQv5xP+a+P/idBNw2un3Enk=",
+        "owner": "moergo-sc",
+        "repo": "zmk",
+        "rev": "ce69e85f585c724142aae37ddf8a7e019ff19e93",
+        "type": "github"
+      },
+      "original": {
+        "owner": "moergo-sc",
+        "ref": "v26.09",
+        "repo": "zmk",
+        "type": "github"
+      }
+    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -340,6 +357,7 @@
         "disko": "disko",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
+        "moergo-zmk": "moergo-zmk",
         "niri": "niri",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",

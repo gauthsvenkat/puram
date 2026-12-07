@@ -53,6 +53,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Peripherals
+    moergo-zmk = {
+      url = "github:moergo-sc/zmk/v26.09";
+      flake = false;
+    };
+
     # terranix
     terranix = {
       url = "github:terranix/terranix";
@@ -69,6 +75,7 @@
       platforms = [
         "nixos"
         "openwrt"
+        "peripherals"
         "terranix"
       ];
 

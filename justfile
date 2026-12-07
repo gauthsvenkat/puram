@@ -1,5 +1,6 @@
 mod nixos 'recipes/nixos.just'
 mod openwrt 'recipes/openwrt.just'
+mod peripherals 'recipes/peripherals.just'
 mod secrets 'recipes/secrets.just'
 mod terranix 'recipes/terranix.just'
 
