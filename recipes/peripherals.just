@@ -1,6 +1,6 @@
 set working-directory := '..'
 
-[arg('target', pattern='dilemma-max|g502')]
+[arg('target', pattern='dilemma-max|g502|g502-x')]
 apply target:
     nix run .#{{ target }}-apply
 

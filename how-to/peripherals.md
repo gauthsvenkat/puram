@@ -5,13 +5,14 @@ Each device under [`targets/peripherals/`](../targets/peripherals/) keeps its se
 ## G502
 
 > [!NOTE]
-> The host needs `services.ratbagd.enable`.
+> The host needs [`ratbagd.nix`](../modules/nixos/services/ratbagd.nix).
 
 ```sh
 just peripherals::apply g502
+just peripherals::apply g502-x
 ```
 
-Writes both profiles from [`targetCfg.nix`](../targets/peripherals/g502/targetCfg.nix) with [ratbagctl](https://github.com/libratbag/libratbag) and leaves profile 0 active.
+Writes both profiles from the [g502 base](../bases/peripherals/g502.nix) with [ratbagctl](https://github.com/libratbag/libratbag) and leaves profile 0 active.
 
 ## Glove80
 

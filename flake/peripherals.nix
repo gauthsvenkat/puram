@@ -20,6 +20,11 @@ in
 
       inherit lib pkgs;
     };
+    "g502-x-apply" = import ../targets/peripherals/g502-x {
+      targetCfg = targetCfgs.peripherals."g502-x";
+
+      inherit lib pkgs;
+    };
     "glove80-firmware" = import ../targets/peripherals/glove80 { inherit inputs; };
   };
 }
