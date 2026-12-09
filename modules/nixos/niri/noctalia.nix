@@ -141,7 +141,6 @@ in
           binds = {
             "Mod+Escape".action.spawn-sh = "${noctalia} msg session lock";
             "Mod+Return".action.spawn-sh = "${noctalia} msg panel-toggle launcher";
-            "Mod+S".action.spawn-sh = "${noctalia} msg panel-toggle control-center";
 
             "XF86AudioNext" = {
               action.spawn-sh = "${noctalia} msg media next";
