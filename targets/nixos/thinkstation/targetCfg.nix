@@ -11,6 +11,11 @@ rec {
   addresses.lan = "192.168.20.5";
   mac = "00:00:5e:00:53:01";
 
+  builder = {
+    maxJobs = 12;
+    speedFactor = 2;
+  };
+
   healthcheck = rec {
     interval = 60;
     timeout = 3 * interval;
