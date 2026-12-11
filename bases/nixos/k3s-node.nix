@@ -1,0 +1,18 @@
+{ targetCfg, ... }:
+let
+  inherit (targetCfg) hostname;
+in
+{
+  imports = [
+    ../../modules/nixos/services/healthcheck.nix
+    ../../modules/nixos/system/clevis.nix
+
+    ./server.nix
+  ];
+
+  boot.initrd = {
+    availableKernelModules = [ "e1000e" ];
+    clevis.devices."decrypted-${hostname}".secretFile = "${../../targets/nixos/${hostname}/luks.jwe}";
+    network.ssh.hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+  };
+}
