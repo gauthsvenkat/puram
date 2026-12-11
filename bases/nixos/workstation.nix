@@ -15,6 +15,7 @@ in
 
     ../../modules/nixos/nix-builders/client.nix
 
+    ../../modules/nixos/services/attic.nix
     ../../modules/nixos/services/docker.nix
     ../../modules/nixos/services/localsend.nix
     ../../modules/nixos/services/pipewire.nix

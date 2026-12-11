@@ -6,6 +6,7 @@ in
   imports = [
     ../../modules/nixos/nix-builders/server.nix
 
+    ../../modules/nixos/services/attic.nix
     ../../modules/nixos/services/healthcheck.nix
     ../../modules/nixos/services/tailscale.nix
     ../../modules/nixos/system/clevis.nix

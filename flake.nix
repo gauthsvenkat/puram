@@ -92,6 +92,7 @@
       flakeCfg = rec {
         router = "flint-2";
         servers = {
+          cache = "thinkstation";
           control = "sentinel";
           dns = "sentinel";
           home = "elitedesk";

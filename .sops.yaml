@@ -28,6 +28,25 @@ creation_rules:
         - *thinkstation
         - *thunderdome
 
+  - path_regex: secrets/attic\.yaml$
+    key_groups:
+      - age:
+        - *thinkcentre-1
+        - *thinkcentre-2
+        - *thinkcentre-3
+        - *thinkpad-t14s
+        - *thinkpad-x1-carbon
+        - *thinkstation
+        - *thunderdome
+
+  - path_regex: secrets/atticd\.yaml$
+    key_groups:
+      - age:
+        - *thinkpad-t14s
+        - *thinkpad-x1-carbon
+        - *thinkstation
+        - *thunderdome
+
   - path_regex: secrets/dns\.yaml$
     key_groups:
       - age:

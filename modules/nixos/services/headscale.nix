@@ -96,6 +96,11 @@ in
                   dst = [ serverTag ];
                   ip = [ "tcp:443" ];
                 }
+                {
+                  src = [ serverTag ];
+                  dst = [ serverTag ];
+                  ip = [ "*" ];
+                }
               ];
             }
           );

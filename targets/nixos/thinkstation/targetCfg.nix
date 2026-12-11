@@ -16,6 +16,8 @@ rec {
     speedFactor = 2;
   };
 
+  ports.atticd = 8080;
+
   healthcheck = rec {
     interval = 60;
     timeout = 3 * interval;
