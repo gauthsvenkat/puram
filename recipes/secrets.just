@@ -17,7 +17,7 @@ copy file:
     json=$(just terranix::tf output -json {{ file_stem(file) }})
     keys=$(jq --raw-output 'keys[]' <<<"$json")
     for key in $keys; do
-      jq ".$key" <<<"$json" |
+      jq --arg key "$key" '.[$key]' <<<"$json" |
         sops set --value-stdin {{ file }} "[\"$key\"]"
     done
 
