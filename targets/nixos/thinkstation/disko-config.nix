@@ -18,11 +18,10 @@ in
         inherit (targetCfg) hostname;
         device = "/dev/disk/by-id/nvme-SAMSUNG_MZVLB512HBJQ-000L7_S4ENNX1R222345";
         lvSizes = {
-          "attic" = "100G";
           "cnpg" = "60G";
           "longhorn" = "50G";
           "rancher" = "30G";
-          "root" = "50G";
+          "root" = "150G";
         };
       })
       {
