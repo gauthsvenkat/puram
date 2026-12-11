@@ -8,4 +8,10 @@ rec {
 
   addresses.lan = "192.168.20.7";
   mac = "00:00:5e:00:53:01";
+
+  healthcheck = rec {
+    interval = 60;
+    timeout = 3 * interval;
+    grace = interval;
+  };
 }

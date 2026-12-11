@@ -52,8 +52,12 @@ creation_rules:
         - *argus
         - *raspi400
         - *sentinel
+        - *thinkcentre-1
+        - *thinkcentre-2
+        - *thinkcentre-3
         - *thinkpad-t14s
         - *thinkpad-x1-carbon
+        - *thinkstation
         - *thunderdome
 
   - path_regex: secrets/homeserver\.yaml$

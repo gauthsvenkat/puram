@@ -6,6 +6,7 @@ in
   imports = [
     ../../../bases/nixos/server.nix
 
+    ../../../modules/nixos/services/healthcheck.nix
     ../../../modules/nixos/system/clevis.nix
 
     ./disko-config.nix
