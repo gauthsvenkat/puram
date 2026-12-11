@@ -18,6 +18,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/rgb.h>
+#include <dt-bindings/zmk/pointing.h>
 
 /* On demand includes */
 
@@ -64,7 +65,8 @@
 #define LAYER_Base 0
 #define LAYER_Nav 1
 #define LAYER_Num 2
-#define LAYER_Magic 3
+#define LAYER_Mouse 3
+#define LAYER_Magic 4
 
 /* To deal with the situation where there is no Lower layer, to keep &lower happy */
 #ifndef LAYER_Lower
@@ -353,6 +355,16 @@ behaviors {
         #binding-cells = <2>;
         bindings = <&kp>, <&kp>;
     };
+
+    lt_spc: layer_tap_space {
+        compatible = "zmk,behavior-hold-tap";
+        label = "LAYER_TAP_SPACE";
+        flavor = "tap-preferred";
+        tapping-term-ms = <TAPPING_TERM_MS>;
+        quick-tap-ms = <QUICK_TAP_MS>;
+        #binding-cells = <2>;
+        bindings = <&mo>, <&kp>;
+    };
 };
 };
 
@@ -390,7 +402,7 @@ behaviors {
             &kp EQUAL         &kp Q         &kp W          &kp E           &kp R   &kp T                                                                                              &kp Y           &kp U          &kp I         &kp O            &kp P          &kp MINUS
             &kp GRAVE  &hm_l LGUI A  &hm_l LALT S  &hm_l LCTRL D  &hm_l LSHIFT F   &kp G                                                                                              &kp H  &hm_r RSHIFT J  &hm_r RCTRL K  &hm_r RALT L  &hm_r RGUI SEMI            &kp SQT
              &kp LGUI         &kp Z         &kp X          &kp C           &kp V   &kp B  &caps_word  &kp F12  &kp PSCRN  &mt K_PREV C_VOL_DN  &mt K_PP C_MUTE  &mt K_NEXT C_VOL_UP   &kp N           &kp M      &kp COMMA       &kp DOT         &kp FSLH           &kp BSLH
- &magic LAYER_Magic 0      &kp HOME       &kp END       &kp LEFT       &kp RIGHT            &kp BSPC  &lt LAYER_Num ESC    &kp DEL              &kp TAB          &lt LAYER_Nav RET            &kp SPACE                &kp DOWN         &kp UP      &kp LBKT         &kp RBKT  &rgb_ug RGB_TOG
+ &magic LAYER_Magic 0      &kp HOME       &kp END       &kp LEFT       &kp RIGHT            &kp BSPC  &lt LAYER_Num ESC    &kp DEL              &kp TAB          &lt LAYER_Nav RET  &lt_spc LAYER_Mouse SPACE               &kp DOWN         &kp UP      &kp LBKT         &kp RBKT  &rgb_ug RGB_TOG
             >;
         };
 
@@ -413,6 +425,17 @@ behaviors {
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N1  &kp N2  &kp N3  &trans  &trans
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N0  &kp LBKT  &kp RBKT  &trans
             &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        layer_Mouse {
+            bindings = <
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &trans  &trans
+            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            &trans  &trans  &trans  &msc SCRL_LEFT  &msc SCRL_RIGHT  &trans  &trans  &trans  &trans  &trans  &trans  &msc SCRL_DOWN  &msc SCRL_UP  &trans  &trans  &trans
             >;
         };
 
