@@ -12,6 +12,7 @@
         rev = "f77322f9c8fa3d6ef27685628a5bed8080954ac9";
         hash = "sha256-hRfUHWevIlcVgy9md1hjmdZ8lMXFSZmIaY10iLeV2vc=";
       };
+      patches = [ ];
     };
   };
 }
