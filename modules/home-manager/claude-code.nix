@@ -1,15 +1,25 @@
 {
-  targetCfg,
-
+  config,
   lib,
   pkgs,
   ...
 }:
 let
-  inherit (targetCfg) homeDirectory;
+  cfg = config.programs.claude-code;
 in
 {
-  home.sessionVariables.CLAUDE_CONFIG_DIR = "${homeDirectory}/.claude";
+  home = {
+    sessionVariables.CLAUDE_CONFIG_DIR = cfg.configDir;
+
+    file."${cfg.configDir}/keybindings.json".text = lib.generators.toJSON { } {
+      bindings = [
+        {
+          context = "Chat";
+          bindings.tab = "voice:pushToTalk";
+        }
+      ];
+    };
+  };
 
   programs = {
     claude-code = {
