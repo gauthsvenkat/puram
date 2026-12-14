@@ -11,6 +11,11 @@ let
   inherit (inputs.nixpkgs) lib;
 
   nixosCfg = {
+    k3s.paths = {
+      cnpg = "/var/lib/cnpg";
+      longhorn = "/var/lib/longhorn";
+      rancher = "/var/lib/rancher";
+    };
     stateVersion = "26.11";
   };
 

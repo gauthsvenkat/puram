@@ -1,5 +1,7 @@
 {
   inputs,
+
+  nixosCfg,
   targetCfg,
 
   libAgam,
@@ -18,6 +20,7 @@
         "rancher" = "30G";
         "root" = "50G";
       };
+      inherit (nixosCfg.k3s) paths;
     };
 
     tests.bootCommands = libAgam.luksTestBootCommands;

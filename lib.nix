@@ -101,14 +101,15 @@ rec {
       };
     };
 
-  # Lays out a k3s node's disk: a `/boot` ESP, then LUKS (with a second key at `/tmp/clevis.key` for clevis) over an LVM volume group named after the host, with one ext4 LV per entry in `lvSizes`, mounted at `/` for `root` and at `/var/lib/<name>` for the rest.
-  # :: { hostname :: String; device :: String; lvSizes :: { lvName::String -> size::String } } -> devices
+  # Lays out a k3s node's disk: a `/boot` ESP, then LUKS (with a second key at `/tmp/clevis.key` for clevis) over an LVM volume group named after the host, with one ext4 LV per entry in `lvSizes`, mounted at `/` for `root` and at its entry in `paths` for the rest.
+  # :: { hostname :: String; device :: String; lvSizes :: { lvName::String -> size::String }; paths :: { lvName::String -> mountpoint::String } } -> devices
   #   where devices follows disko's schema
   mkK3sNodeDisk =
     {
       hostname,
       device,
       lvSizes,
+      paths,
     }:
     {
       disk."main" = mkSimpleBootDisk {
@@ -136,7 +137,7 @@ rec {
           content = {
             type = "filesystem";
             format = "ext4";
-            mountpoint = if lvName == "root" then "/" else "/var/lib/${lvName}";
+            mountpoint = if lvName == "root" then "/" else paths.${lvName};
           };
         }) lvSizes;
       };
