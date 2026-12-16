@@ -29,6 +29,7 @@ The organization was originally inspired by the [polylith](https://polylith.gitb
   - [attic](./how-to/attic.md)
   - [headscale](./how-to/headscale.md)
   - [infra](./how-to/infra.md)
+  - [k3s](./how-to/k3s.md)
   - [nixos](./how-to/nixos.md)
   - [openwrt](./how-to/openwrt.md)
   - [peripherals](./how-to/peripherals.md)
