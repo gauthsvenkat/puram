@@ -46,6 +46,9 @@ in
         server_url = "https://${fqdns.headscale}";
         derp.server = {
           enabled = true;
+          region_code = "headscale";
+          region_id = 999;
+          region_name = "Headscale Embedded DERP";
           stun_listen_addr = ":${toString ports.headscale-stun}";
           verify_clients = true;
         };
