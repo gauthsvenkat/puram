@@ -19,6 +19,4 @@ in
     clevis.devices."decrypted-${hostname}".secretFile = "${../../targets/nixos/${hostname}/luks.jwe}";
     network.ssh.hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
   };
-
-  services.tailscale.enable = true;
 }

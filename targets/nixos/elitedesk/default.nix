@@ -28,8 +28,6 @@ in
 
   boot.zfs.extraPools = [ zpool ];
 
-  services.tailscale.enable = true;
-
   sops.defaultSopsFile = ../../../secrets/homeserver.yaml;
 
   # Every `resolv.conf` rewrite restarts nscd; at boot dhcpcd and Tailscale do more than the default 5 in 10s.

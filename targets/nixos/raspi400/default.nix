@@ -27,6 +27,4 @@ in
   fileSystems."/".options = [ "noatime" ];
 
   home-manager.users.${username}.imports = [ ../../../modules/home-manager/claude-code.nix ];
-
-  services.tailscale.enable = true;
 }

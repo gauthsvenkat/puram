@@ -13,10 +13,7 @@ rec {
     data = "/${zpool}/data";
     postgres = "${config}/postgresql";
   };
-  addresses = {
-    headnet = "100.96.0.2";
-    lan = "192.168.20.3";
-  };
+  addresses.lan = "192.168.20.3";
   mac = "00:00:5e:00:53:01";
 
   ports = {
