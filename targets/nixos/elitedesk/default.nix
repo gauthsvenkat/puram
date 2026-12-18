@@ -30,6 +30,6 @@ in
 
   sops.defaultSopsFile = ../../../secrets/homeserver.yaml;
 
-  # Every `resolv.conf` rewrite restarts nscd; at boot dhcpcd and Tailscale do more than the default 5 in 10s.
+  # Every `resolv.conf` rewrite restarts nscd; Sometimes at boot this happened more than the default 5 times in 10s.
   systemd.services.nscd.startLimitBurst = 20;
 }

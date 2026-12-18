@@ -1,10 +1,10 @@
 # How to [Attic](https://docs.attic.rs)
 
-The binary cache runs on the host named by `servers.cache` in [`flake.nix`](../flake.nix), with SQLite and local storage (the module defaults). It answers only on the headnet, over plain HTTP; tagged servers reach it through the server-to-server grant in [`headscale.nix`](../modules/nixos/services/headscale.nix). The cache `default` is public, so pulling needs no token; paths not fetched for a month are garbage-collected.
+The binary cache runs on the host named by `servers.cache` in [`flake.nix`](../flake.nix), with SQLite and local storage (the module defaults). It answers on the LAN, over plain HTTP; away from home, workstations reach it through the [subnet router](./openwrt.md#join-the-headnet). The cache `default` is public, so pulling needs no token; paths not fetched for a month are garbage-collected.
 
 ```sh
 host=<servers.cache>
-url=http://$host.<headnet domain>:8080
+url=http://$host.lan:8080
 ```
 
 ## Bootstrapping

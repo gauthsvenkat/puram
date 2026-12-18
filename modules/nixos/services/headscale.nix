@@ -102,16 +102,6 @@ in
                     "udp:53"
                   ];
                 }
-                {
-                  src = [ "autogroup:member" ];
-                  dst = [ serverTag ];
-                  ip = [ "tcp:443" ];
-                }
-                {
-                  src = [ serverTag ];
-                  dst = [ serverTag ];
-                  ip = [ "*" ];
-                }
               ];
             }
           );

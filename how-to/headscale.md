@@ -1,6 +1,6 @@
 # How to [headscale](https://headscale.net)
 
-The control server runs on the host named by `servers.control` in [`flake.nix`](../flake.nix), behind Caddy. Caddy passes on only the paths clients need; the allowlist is in the host's `default.nix`. Headplane and the AdGuard Home UI answer only on the headnet. The embedded DERP relay serves only this headnet's devices; its STUN port is open in the `headscale` NSG in [`modules/terranix/oci.nix`](../modules/terranix/oci.nix).
+The control server runs on the host named by `servers.control` in [`flake.nix`](../flake.nix), behind Caddy. Caddy passes on only the paths clients need; the allowlist is in the host's `default.nix`. Headplane and the AdGuard Home UI answer only on the headnet. The embedded DERP relay serves only this headnet's devices; its STUN port is open in the `headscale` NSG in [`modules/terranix/oci.nix`](../modules/terranix/oci.nix). Home hosts are not on the headnet: the router routes the homelab, and split DNS sends `lan` names to it; see [OpenWrt](./openwrt.md#join-the-headnet).
 
 ```sh
 host=<servers.control>
