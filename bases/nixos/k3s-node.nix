@@ -9,7 +9,6 @@ in
     ../../modules/nixos/services/attic.nix
     ../../modules/nixos/services/healthcheck.nix
     ../../modules/nixos/services/k3s/main.nix
-    ../../modules/nixos/services/tailscale.nix
     ../../modules/nixos/system/clevis.nix
 
     ./server.nix
@@ -20,4 +19,6 @@ in
     clevis.devices."decrypted-${hostname}".secretFile = "${../../targets/nixos/${hostname}/luks.jwe}";
     network.ssh.hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
   };
+
+  services.tailscale.enable = true;
 }

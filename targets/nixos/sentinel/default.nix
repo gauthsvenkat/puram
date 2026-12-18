@@ -10,7 +10,6 @@
     ../../../modules/nixos/services/litestream.nix
     ../../../modules/nixos/services/oauth2-proxy.nix
     ../../../modules/nixos/services/pocket-id.nix
-    ../../../modules/nixos/services/tailscale.nix
 
     ./auth.nix
     ./backups.nix
@@ -19,4 +18,6 @@
     ./hardware-configuration.nix
     ./headnet.nix
   ];
+
+  services.tailscale.enable = true;
 }

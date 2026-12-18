@@ -8,7 +8,6 @@ in
 
     ../../../modules/nixos/services/claude-remote-control.nix
     ../../../modules/nixos/services/healthcheck.nix
-    ../../../modules/nixos/services/tailscale.nix
 
     ../../../modules/nixos/ssh/aliases.nix
     ../../../modules/nixos/ssh/client.nix
@@ -28,4 +27,6 @@ in
   fileSystems."/".options = [ "noatime" ];
 
   home-manager.users.${username}.imports = [ ../../../modules/home-manager/claude-code.nix ];
+
+  services.tailscale.enable = true;
 }

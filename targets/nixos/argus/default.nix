@@ -4,7 +4,6 @@
 
     ../../../modules/nixos/services/caddy.nix
     ../../../modules/nixos/services/healthcheck.nix
-    ../../../modules/nixos/services/tailscale.nix
     ../../../modules/nixos/services/traccar/ghostunnel.nix
     ../../../modules/nixos/services/traccar/main.nix
     ../../../modules/nixos/services/traccar/postgresql.nix
@@ -14,4 +13,6 @@
     ./hardware-configuration.nix
     ./traccar.nix
   ];
+
+  services.tailscale.enable = true;
 }

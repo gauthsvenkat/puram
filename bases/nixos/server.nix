@@ -20,12 +20,14 @@ in
       ../../modules/home-manager/git.nix
       ../../modules/home-manager/just.nix
       ../../modules/home-manager/nh.nix
-      ../../modules/home-manager/starship.nix
       ../../modules/home-manager/utils.nix
       ../../modules/home-manager/zoxide.nix
       ../../modules/home-manager/zsh.nix
     ];
 
-    programs.starship.presets = [ "pure-preset" ];
+    programs.starship = {
+      enable = true;
+      presets = [ "pure-preset" ];
+    };
   };
 }

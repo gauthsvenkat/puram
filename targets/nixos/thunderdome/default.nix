@@ -16,7 +16,6 @@ in
     ../../../modules/nixos/hardware/nvidia.nix
 
     ../../../modules/nixos/services/ratbagd.nix
-    ../../../modules/nixos/services/tailscale.nix
 
     ./hardware-configuration.nix
     ./monitors.nix
@@ -41,5 +40,7 @@ in
         user = username;
       };
     };
+
+    tailscale.enable = true;
   };
 }

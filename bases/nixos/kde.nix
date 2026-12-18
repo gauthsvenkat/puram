@@ -1,7 +1,6 @@
 {
   imports = [
     ../../modules/nixos/kde-plasma/effects.nix
-    ../../modules/nixos/kde-plasma/kdeconnect.nix
     ../../modules/nixos/kde-plasma/krunner.nix
     ../../modules/nixos/kde-plasma/kscreenlocker.nix
     ../../modules/nixos/kde-plasma/nightlight.nix
@@ -14,4 +13,6 @@
 
     ./workstation.nix
   ];
+
+  programs.kdeconnect.enable = true;
 }

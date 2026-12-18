@@ -9,7 +9,6 @@ in
   };
 
   services.k3s = {
-    role = "server";
     disable = [
       "servicelb"
       "traefik"

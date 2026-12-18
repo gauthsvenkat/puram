@@ -17,7 +17,6 @@ in
 
     ../../modules/nixos/services/attic.nix
     ../../modules/nixos/services/docker.nix
-    ../../modules/nixos/services/localsend.nix
     ../../modules/nixos/services/pipewire.nix
 
     ../../modules/nixos/ssh/aliases.nix
@@ -54,21 +53,24 @@ in
       ../../modules/home-manager/pre-commit.nix
       ../../modules/home-manager/python.nix
       ../../modules/home-manager/rust.nix
-      ../../modules/home-manager/starship.nix
       ../../modules/home-manager/utils.nix
       ../../modules/home-manager/wallpaper.nix
       ../../modules/home-manager/wezterm.nix
       ../../modules/home-manager/workstation-apps.nix
-      ../../modules/home-manager/yazi.nix
       ../../modules/home-manager/zoxide.nix
       ../../modules/home-manager/zsh.nix
     ];
 
     programs = {
-      starship.presets = [
-        "bracketed-segments"
-        "nerd-font-symbols"
-      ];
+      starship = {
+        enable = true;
+        presets = [
+          "bracketed-segments"
+          "nerd-font-symbols"
+        ];
+      };
+
+      yazi.enable = true;
 
       zsh.shellAliases =
         let
@@ -82,6 +84,8 @@ in
 
     xdg.autostart.enable = true;
   };
+
+  programs.localsend.enable = true;
 
   services.smartd.notifications.systembus-notify.enable = true;
 }
