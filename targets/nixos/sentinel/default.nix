@@ -1,3 +1,7 @@
+{ targetCfg, ... }:
+let
+  inherit (targetCfg) ports;
+in
 {
   imports = [
     ../../../bases/nixos/oci.nix
@@ -19,5 +23,9 @@
     ./headnet.nix
   ];
 
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+    port = ports.tailscale;
+  };
 }

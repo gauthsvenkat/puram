@@ -14,6 +14,7 @@ let
   inherit (targetCfg.oci) tenancyOcid;
   stunPort = targetCfgs.nixos."sentinel".ports.headscale-stun;
   teltonikaPort = targetCfgs.nixos."argus".ports.traccar-teltonika-tls;
+  wireguardPort = targetCfgs.nixos."sentinel".ports.tailscale;
   instanceCfgs = libAgam.targetCfgsWith "addresses.vcn" targetCfgs.nixos;
 in
 {
@@ -386,6 +387,28 @@ in
             udp_options.destination_port_range = {
               min = stunPort;
               max = stunPort;
+            };
+          };
+          "headscale_wireguard_ipv4" = {
+            network_security_group_id = headscaleNsgId;
+            direction = "INGRESS";
+            protocol = "17"; # UDP
+            source = "0.0.0.0/0";
+            source_type = "CIDR_BLOCK";
+            udp_options.destination_port_range = {
+              min = wireguardPort;
+              max = wireguardPort;
+            };
+          };
+          "headscale_wireguard_ipv6" = {
+            network_security_group_id = headscaleNsgId;
+            direction = "INGRESS";
+            protocol = "17"; # UDP
+            source = "::/0";
+            source_type = "CIDR_BLOCK";
+            udp_options.destination_port_range = {
+              min = wireguardPort;
+              max = wireguardPort;
             };
           };
 

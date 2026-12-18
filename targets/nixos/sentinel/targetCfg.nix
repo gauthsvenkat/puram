@@ -27,5 +27,6 @@ rec {
     headplane = 3001;
     oauth2-proxy = 4180;
     pocket-id = 1411;
+    tailscale = 41641;
   };
 }
