@@ -14,11 +14,8 @@ in
 {
   # mapAttrs :: (hostname::String -> targetCfg -> knownHost) -> { hostname::String -> targetCfg } -> { hostname::String -> knownHost }
   #   where knownHost = { extraHostNames :: [ String ]; publicKey :: String }
-  programs.ssh.knownHosts = lib.mapAttrs (hostName: targetCfg: {
-    extraHostNames = [
-      "${hostName}.${domains.headnet}"
-      "${hostName}.${domains.lan}"
-    ];
+  programs.ssh.knownHosts = lib.mapAttrs (_: targetCfg: {
+    extraHostNames = [ (libAgam.serverFqdn domains targetCfg) ];
     publicKey = targetCfg.sshHostKey;
   }) serverCfgs;
 }

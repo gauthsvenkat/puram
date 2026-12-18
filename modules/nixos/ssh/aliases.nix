@@ -31,15 +31,15 @@ in
       serverAliases = lib.concatMapAttrs (
         hostName: targetCfg:
         let
-          hostDomain = if targetCfg ? addresses.vcn then domains.oci else domains.lan;
+          fqdn = libAgam.serverFqdn domains targetCfg;
         in
         {
           ${hostName} = {
-            HostName = "${hostName}.${hostDomain}";
+            HostName = fqdn;
             User = targetCfg.username;
           };
           "${hostName}-root" = {
-            HostName = "${hostName}.${hostDomain}";
+            HostName = fqdn;
             User = "root";
           };
         }

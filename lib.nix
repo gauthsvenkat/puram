@@ -13,6 +13,12 @@ rec {
       _: targetCfg: lib.hasAttrByPath (lib.splitString "." attrPath) targetCfg
     ) targetCfgs;
 
+  # Gives the name a server is reached by: its public name for OCI hosts, its `.lan` name otherwise.
+  # :: { oci, lan :: String } -> targetCfg -> fqdn::String
+  serverFqdn =
+    domains: targetCfg:
+    "${targetCfg.hostname}.${if targetCfg ? addresses.vcn then domains.oci else domains.lan}";
+
   # Secrets
 
   # Gives the name a sops file's secrets go under, e.g. `traccar` for `secrets/traccar.yaml`.
