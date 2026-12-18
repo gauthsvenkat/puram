@@ -27,7 +27,7 @@ in
 
       # concatMapAttrs :: (hostname::String -> targetCfg -> { alias::String -> sshHost }) -> { hostname::String -> targetCfg } -> { alias::String -> sshHost }
       #   where sshHost = { HostName :: String; User :: String }
-      # :: { alias::String -> sshHost }, `<hostname>`, `<hostname>-hs` and `<hostname>-root` per server, OCI hosts by their public name
+      # :: { alias::String -> sshHost }, `<hostname>` and `<hostname>-root` per server, OCI hosts by their public name
       serverAliases = lib.concatMapAttrs (
         hostName: targetCfg:
         let
@@ -36,10 +36,6 @@ in
         {
           ${hostName} = {
             HostName = "${hostName}.${hostDomain}";
-            User = targetCfg.username;
-          };
-          "${hostName}-hs" = {
-            HostName = "${hostName}.${domains.headnet}";
             User = targetCfg.username;
           };
           "${hostName}-root" = {

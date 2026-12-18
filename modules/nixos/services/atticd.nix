@@ -31,10 +31,10 @@ in
     environmentFile = templates."atticd_env".path;
     settings = {
       listen = "[::]:${toString ports.atticd}";
-      api-endpoint = "http://${hostname}.${domains.headnet}:${toString ports.atticd}/";
+      api-endpoint = "http://${hostname}.${domains.lan}:${toString ports.atticd}/";
       garbage-collection.default-retention-period = "1 month";
     };
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ ports.atticd ];
+  networking.firewall.allowedTCPPorts = [ ports.atticd ];
 }

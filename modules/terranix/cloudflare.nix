@@ -16,7 +16,7 @@ let
   inherit (targetCfg.cloudflare) accountId;
   controlServerIp = targetCfgs.nixos.${servers.control}.addresses.headnet;
   dnsServerIp = targetCfgs.nixos.${servers.dns}.addresses.headnet;
-  homeserverIp = targetCfgs.nixos.${servers.home}.addresses.headnet;
+  homeserverIp = targetCfgs.nixos.${servers.home}.addresses.lan;
   trackerServerIp = targetCfgs.nixos.${servers.tracker}.addresses.headnet;
 in
 {
@@ -92,7 +92,7 @@ in
           mkRecord = name: type: content: {
             zone_id = zoneId;
             inherit content name type;
-            # DNS only (grey cloud): clients connect to the host directly, and Cloudflare can't reach headnet IPs.
+            # DNS only (grey cloud): clients connect to the host directly, and Cloudflare can't reach headnet or LAN IPs.
             proxied = false;
             # Automatic, Usually 300s for DNS-only records.
             # https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/

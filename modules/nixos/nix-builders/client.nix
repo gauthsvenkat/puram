@@ -17,7 +17,7 @@ in
   nix = {
     # mapAttrsToList :: (hostname::String -> targetCfg -> buildMachine) -> { hostname::String -> targetCfg } -> [ buildMachine ]
     buildMachines = lib.mapAttrsToList (hostName: builderCfg: {
-      hostName = "${hostName}.${domains.headnet}";
+      hostName = "${hostName}.${domains.lan}";
       systems = [
         builderCfg.system
         "aarch64-linux"

@@ -13,7 +13,7 @@ let
   inherit (flakeCfg) domains servers;
   inherit (targetCfgs.nixos.${servers.cache}) ports;
   unit = "attic-watch-store";
-  endpoint = "http://${servers.cache}.${domains.headnet}:${toString ports.atticd}/";
+  endpoint = "http://${servers.cache}.${domains.lan}:${toString ports.atticd}/";
 in
 {
   sops.secrets = libAgam.mkSopsSecrets {
