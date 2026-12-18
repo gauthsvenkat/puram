@@ -15,9 +15,11 @@ let
     domains
     fqdns
     pocketId
+    router
     servers
     ;
   inherit (targetCfg) headnetPrefixes ports username;
+  inherit (targetCfgs.openwrt.${router}) homelab;
   inherit (config.sops) secrets;
   cfg = config.services.headscale;
   dnsServerIp = targetCfgs.nixos.${servers.dns}.addresses.headnet;
@@ -49,7 +51,10 @@ in
         };
         dns = {
           base_domain = domains.headnet;
-          nameservers.global = [ dnsServerIp ];
+          nameservers = {
+            global = [ dnsServerIp ];
+            split.${domains.lan} = [ homelab.ip ];
+          };
         };
         node.expiry = "180d";
         noise.private_key_path = secrets."headscale/headscale_noise_private_key".path;
@@ -63,6 +68,7 @@ in
           let
             controlTag = "tag:control";
             dnsTag = "tag:dns";
+            routerTag = "tag:router";
             serverTag = "tag:server";
           in
           pkgs.writeText "policy.json" (
@@ -70,12 +76,17 @@ in
               tagOwners = {
                 ${controlTag} = [ owner ];
                 ${dnsTag} = [ owner ];
+                ${routerTag} = [ owner ];
                 ${serverTag} = [ owner ];
               };
+              autoApprovers.routes.${homelab.subnet} = [ routerTag ];
               grants = [
                 {
                   src = [ owner ];
-                  dst = [ "*" ];
+                  dst = [
+                    "*"
+                    homelab.subnet
+                  ];
                   ip = [ "*" ];
                 }
                 {

@@ -23,6 +23,7 @@
 
   homelab = {
     ip = "192.168.20.1";
+    subnet = "192.168.20.0/24";
     # The gs1900-8hp switch; everything behind it is a server.
     ports = [ "lan2" ];
   };

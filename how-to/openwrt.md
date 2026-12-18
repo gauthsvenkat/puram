@@ -24,6 +24,23 @@ just openwrt deploy $device
 
 The device reloads the changed services; `just openwrt deploy $device reboot` reboots it instead. If a deploy breaks it, it [rolls back](https://github.com/MakiseKurisu/dewclaw/blob/main/openwrt/default.nix) to the previous configuration within two minutes.
 
+## Join the headnet
+
+The router routes the homelab for the headnet. It joins by hand, from home.
+
+```sh
+host=<servers.control>
+domain=<domain>
+subnet=<homelab.subnet>
+
+key=$(ssh $host-root 'headscale preauthkeys create --tags tag:router -e 1h')
+ssh $device "tailscale up --login-server https://headscale.$domain --auth-key $key --advertise-routes $subnet --accept-dns=false"
+ssh $host-root 'headscale nodes list-routes'
+```
+
+- `tag:router`: headscale approves the route itself (`autoApprovers` in [`headscale.nix`](../modules/nixos/services/headscale.nix)); the node does not expire.
+- State is in `/etc/tailscale/`. `sysupgrade -n` wipes it: join again.
+
 ## Notes
 
 - **Deploys need internet.** Every deploy refreshes the package lists first.
