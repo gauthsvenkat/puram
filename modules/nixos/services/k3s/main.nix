@@ -1,5 +1,5 @@
 {
-  nixosCfg,
+  flakeCfg,
   targetCfg,
 
   config,
@@ -9,7 +9,7 @@
   ...
 }:
 let
-  inherit (nixosCfg.k3s) apiHost ports;
+  inherit (flakeCfg.k3s) apiHost ports;
   inherit (targetCfg) addresses;
   inherit (config.sops) secrets;
   cfg = config.services.k3s;

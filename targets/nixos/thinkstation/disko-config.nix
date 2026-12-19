@@ -1,7 +1,7 @@
 {
   inputs,
 
-  nixosCfg,
+  flakeCfg,
   targetCfg,
 
   lib,
@@ -25,7 +25,7 @@ in
           "rancher" = "30G";
           "root" = "150G";
         };
-        inherit (nixosCfg.k3s) paths;
+        inherit (flakeCfg.k3s) paths;
       })
       {
         disk =

@@ -1,6 +1,6 @@
-{ nixosCfg, ... }:
+{ flakeCfg, ... }:
 let
-  inherit (nixosCfg.k3s) cidrs paths ports;
+  inherit (flakeCfg.k3s) cidrs paths ports;
 in
 {
   networking.firewall = {
