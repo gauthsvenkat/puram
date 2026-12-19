@@ -1,3 +1,4 @@
+mod nixidy 'recipes/nixidy.just'
 mod nixos 'recipes/nixos.just'
 mod openwrt 'recipes/openwrt.just'
 mod peripherals 'recipes/peripherals.just'
@@ -6,6 +7,10 @@ mod terranix 'recipes/terranix.just'
 
 alias a := nixos::apply
 alias c := check
+
+alias k := nixidy::kubectl
+alias k9s := nixidy::k9s
+
 alias tf := terranix::tf
 
 alias se := secrets::edit
@@ -28,6 +33,7 @@ fast-build := "nix-fast-build --skip-cached --systems 'x86_64-linux aarch64-linu
 
 # Basically `nix flake check` but skips OpenWrt images.
 @check:
+    nix eval '.#nixidyEnvs.x86_64-linux.homelab.environmentPackage' > /dev/null
     nix eval '.#nixosConfigurations' --apply '{{ nixos-toplevels }}' > /dev/null
     nix eval '.#devShells.x86_64-linux' > /dev/null
     nix eval '.#packages.x86_64-linux' --apply '{{ skip-openwrt-image-drvs }}' > /dev/null

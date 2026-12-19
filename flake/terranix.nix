@@ -67,7 +67,7 @@ in
 {
   packages."x86_64-linux".infra-config = infraConfig;
 
-  devShells."x86_64-linux".default = pkgs.mkShell {
+  devShells."x86_64-linux".terranix = pkgs.mkShell {
     packages = [
       pkgs.openssl
       pkgs.sops

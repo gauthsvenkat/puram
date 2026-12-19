@@ -43,6 +43,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # nixidy
+    nixidy = {
+      url = "github:arnarg/nixidy/v0.23.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # OpenWrt
     dewclaw = {
       url = "github:MakiseKurisu/dewclaw";
@@ -73,6 +79,7 @@
       libAgam = import ./lib.nix { inherit lib; };
 
       platforms = [
+        "nixidy"
         "nixos"
         "openwrt"
         "peripherals"
@@ -146,6 +153,7 @@
           };
           ports = {
             api = 6443;
+            apiLocal = 6444;
             etcd = {
               from = 2379;
               to = 2380;
@@ -213,6 +221,12 @@
             ;
         }
       ) platforms;
+      merged = lib.foldl' lib.recursiveUpdate { } parts;
+      pkgs = nixpkgs.legacyPackages."x86_64-linux";
     in
-    lib.foldl' lib.recursiveUpdate { } parts;
+    lib.recursiveUpdate merged {
+      devShells."x86_64-linux".default = pkgs.mkShell {
+        inputsFrom = lib.attrValues merged.devShells."x86_64-linux";
+      };
+    };
 }

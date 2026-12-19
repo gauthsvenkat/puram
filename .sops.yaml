@@ -98,6 +98,13 @@ creation_rules:
         - *thinkstation
         - *thunderdome
 
+  - path_regex: secrets/kubeconfig\.yaml$
+    key_groups:
+      - age:
+        - *thinkpad-t14s
+        - *thinkpad-x1-carbon
+        - *thunderdome
+
   - path_regex: secrets/pocket-id\.yaml$
     key_groups:
       - age:
