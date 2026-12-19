@@ -40,6 +40,16 @@ let
     lib.attrValues infraConfig.config.terraform.required_providers
   );
   localProviders = {
+    gauthsvenkat_traccar = pkgs.terraform-providers.mkProvider {
+      owner = "gauthsvenkat";
+      repo = "terraform-provider-traccar";
+      rev = "v0.1.0";
+      hash = "sha256-gop9czr85HkPXR4ZgPdnsA1ZKIywHMHQhddlqXi35qc=";
+      vendorHash = "sha256-L0ieONDk2yLJ4S48Uk3xPPaEfz1JkUgbmhueRIjGs8c=";
+      homepage = "https://github.com/gauthsvenkat/terraform-provider-traccar";
+      provider-source-address = "registry.terraform.io/gauthsvenkat/traccar";
+      spdx = "MPL-2.0";
+    };
     kristofferahl_healthchecksio = pkgs.terraform-providers.mkProvider {
       owner = "kristofferahl";
       repo = "terraform-provider-healthchecksio";

@@ -18,4 +18,9 @@ in
     orgId = "00000000-0000-0000-0000-000000000000";
     ownerEmail = email;
   };
+  traccar.tracker = {
+    name = "V-Strom 1050";
+    model = "FTC880";
+    uniqueId = "000000000000000";
+  };
 }

@@ -4,19 +4,19 @@
 
 ## Traccar
 
-> [!NOTE]
-> At the moment, things are click-opsed :(.
-
 ### First login
 
 Login is through Pocket ID; the `admins` group gets administrator rights. An empty database shows a registration form: skip it and open `https://traccar.<domain>/api/session/openid/auth`.
 
-### Add the tracker
+### Tracker and server settings
 
-Settings > Devices > add:
+OpenTofu manages the tracker and the server settings, in [`modules/terranix/traccar.nix`](../modules/terranix/traccar.nix), with the [traccar provider](https://github.com/gauthsvenkat/terraform-provider-traccar). The tracker's IMEI and model are in [`targetCfg.nix`](../targets/terranix/infra/targetCfg.nix). Apply with `just tf apply`.
 
-- Identifier: the tracker's IMEI.
-- "Model" (under "Extra"): `FTC880`.
+The provider uses an API token in `TF_VAR_traccar_token` in `secrets/tofu.yaml`. To replace it, make a token under Settings > Preferences > Token, copy it, and run:
+
+```sh
+wl-paste --no-newline | jq -Rs . | sops set --value-stdin secrets/tofu.yaml '["TF_VAR_traccar_token"]'
+```
 
 ### Tracker connection
 
