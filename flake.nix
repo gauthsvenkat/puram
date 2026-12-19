@@ -155,11 +155,13 @@
           ports = {
             api = 6443;
             apiLocal = 6444;
+            ciliumHealth = 4240;
             etcd = {
               from = 2379;
               to = 2380;
             };
             kubelet = 10250;
+            vxlan = 8472;
           };
         };
 

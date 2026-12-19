@@ -21,7 +21,13 @@ in
     keys = [ "k3s_token" ];
   };
 
-  networking.firewall.allowedTCPPorts = [ ports.kubelet ];
+  networking.firewall = {
+    allowedTCPPorts = [
+      ports.ciliumHealth
+      ports.kubelet
+    ];
+    allowedUDPPorts = [ ports.vxlan ];
+  };
 
   services.k3s = {
     enable = true;
