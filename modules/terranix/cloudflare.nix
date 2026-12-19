@@ -12,6 +12,7 @@ let
     domains
     fqdns
     servers
+    vip
     ;
   inherit (targetCfg.cloudflare) accountId;
   controlServerIp = targetCfgs.nixos.${servers.control}.addresses.headnet;
@@ -122,6 +123,7 @@ in
           "adguard" = mkRecord fqdns.adguard "A" dnsServerIp;
           "auth" = mkRecord fqdns.auth "A" controlServerIp;
           "headplane" = mkRecord fqdns.headplane "A" controlServerIp;
+          "k3s" = mkRecord fqdns.k3s "A" vip.k3sApi;
           "traccar" = mkRecord fqdns.traccar "A" trackerServerIp;
           "wildcard" = mkRecord "*.${domains.apex}" "A" homeserverIp;
         };

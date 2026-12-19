@@ -9,7 +9,8 @@
   ...
 }:
 let
-  inherit (flakeCfg.k3s) apiHost ports;
+  inherit (flakeCfg) vip;
+  inherit (flakeCfg.k3s) ports;
   inherit (targetCfg) addresses;
   inherit (config.sops) secrets;
   cfg = config.services.k3s;
@@ -26,7 +27,7 @@ in
     enable = true;
     nodeIP = addresses.lan;
     package = pkgs.k3s_1_36;
-    serverAddr = lib.mkIf (!cfg.clusterInit) "https://${apiHost}:${toString ports.api}";
+    serverAddr = lib.mkIf (!cfg.clusterInit) "https://${vip.k3sApi}:${toString ports.api}";
     tokenFile = secrets."k3s/k3s_token".path;
   };
 }

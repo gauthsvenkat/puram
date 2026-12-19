@@ -135,6 +135,8 @@
           headplane = "headplane.${domains.apex}";
           headscale = "headscale.${domains.apex}";
 
+          k3s = "k3s.${domains.apex}";
+
           pocket-id = "id.${domains.apex}";
 
           traccar = "traccar.${domains.apex}";
@@ -145,7 +147,6 @@
             pods = "10.42.0.0/16";
             services = "10.43.0.0/16";
           };
-          apiHost = "192.168.20.6";
           paths = {
             cnpg = "/var/lib/cnpg";
             longhorn = "/var/lib/longhorn";
@@ -197,6 +198,14 @@
         };
 
         timezone = "Europe/Amsterdam";
+
+        vip = {
+          range = {
+            from = "192.168.20.90";
+            to = "192.168.20.99";
+          };
+          k3sApi = "192.168.20.90";
+        };
 
         # catAttrs :: attrName::String -> [ targetCfg ] -> [ sshUserKey::String ]
         # :: [ sshUserKey::String ], one per host that has one

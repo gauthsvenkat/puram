@@ -8,6 +8,4 @@
     ./disko-config.nix
     ./hardware-configuration.nix
   ];
-
-  services.k3s.clusterInit = true;
 }

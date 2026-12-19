@@ -8,6 +8,7 @@
   ...
 }:
 let
+  inherit (flakeCfg) vip;
   inherit (flakeCfg.k3s) cidrs ports;
 in
 {
@@ -32,6 +33,7 @@ in
           k8sServiceHost = "127.0.0.1";
           k8sServicePort = ports.apiLocal;
           kubeProxyReplacement = true;
+          l2announcements.enabled = true;
           l7Proxy = false;
           operator.rollOutPods = true;
           rollOutCiliumPods = true;
@@ -39,7 +41,26 @@ in
       };
 
       yamls = map lib.toJSON (
-        inputs.nixidy.packages.${pkgs.stdenv.hostPlatform.system}.generators.crdObjects {
+        [
+          {
+            apiVersion = "cilium.io/v2";
+            kind = "CiliumLoadBalancerIPPool";
+            metadata.name = "vips";
+            spec.blocks = [
+              {
+                start = vip.range.from;
+                stop = vip.range.to;
+              }
+            ];
+          }
+          {
+            apiVersion = "cilium.io/v2alpha1";
+            kind = "CiliumL2AnnouncementPolicy";
+            metadata.name = "vips";
+            spec.loadBalancerIPs = true;
+          }
+        ]
+        ++ inputs.nixidy.packages.${pkgs.stdenv.hostPlatform.system}.generators.crdObjects {
           src = pkgs.fetchFromGitHub {
             owner = "cilium";
             repo = "cilium";
