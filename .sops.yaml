@@ -47,6 +47,13 @@ creation_rules:
         - *thinkstation
         - *thunderdome
 
+  - path_regex: secrets/cert-manager\.yaml$
+    key_groups:
+      - age:
+        - *thinkpad-t14s
+        - *thinkpad-x1-carbon
+        - *thunderdome
+
   - path_regex: secrets/dns\.yaml$
     key_groups:
       - age:

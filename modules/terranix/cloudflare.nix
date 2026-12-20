@@ -11,6 +11,7 @@ let
   inherit (flakeCfg)
     domains
     fqdns
+    k3s
     servers
     vip
     ;
@@ -86,6 +87,7 @@ in
           };
 
           "caddy_dns_${servers.dns}" = mkDnsToken "caddy-acme-${servers.dns}";
+          "cert_manager_dns_${k3s.clusterName}" = mkDnsToken "cert-manager-acme-${k3s.clusterName}";
         };
 
       cloudflare_dns_record =
@@ -131,6 +133,12 @@ in
 
   output."dns" = {
     value."cloudflare_dns_token" = lib.tf.ref "cloudflare_account_token.caddy_dns_${servers.dns}.value";
+    sensitive = true;
+  };
+
+  output."cert-manager" = {
+    value."cloudflare_dns_token" =
+      lib.tf.ref "cloudflare_account_token.cert_manager_dns_${k3s.clusterName}.value";
     sensitive = true;
   };
 }
