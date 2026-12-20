@@ -208,6 +208,7 @@
             to = "192.168.20.99";
           };
           k3sApi = "192.168.20.90";
+          traefik = "192.168.20.91";
         };
 
         # catAttrs :: attrName::String -> [ targetCfg ] -> [ sshUserKey::String ]

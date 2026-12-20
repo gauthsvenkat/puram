@@ -22,7 +22,10 @@ in
   nixidy.applicationImports = [
     (inputs.nixidy.packages.${pkgs.stdenv.hostPlatform.system}.generators.fromChartCRDModule {
       name = "cert-manager";
-      kindFilter = [ "ClusterIssuer" ];
+      kindFilter = [
+        "Certificate"
+        "ClusterIssuer"
+      ];
       inherit chart values;
     })
   ];
