@@ -14,9 +14,12 @@ in
     ./server.nix
   ];
 
-  boot.initrd = {
-    availableKernelModules = [ "e1000e" ];
-    clevis.devices."decrypted-${hostname}".secretFile = "${../../targets/nixos/${hostname}/luks.jwe}";
-    network.ssh.hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+  boot = {
+    initrd = {
+      availableKernelModules = [ "e1000e" ];
+      clevis.devices."decrypted-${hostname}".secretFile = "${../../targets/nixos/${hostname}/luks.jwe}";
+      network.ssh.hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+    };
+    supportedFilesystems = [ "nfs" ];
   };
 }
