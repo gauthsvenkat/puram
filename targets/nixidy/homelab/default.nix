@@ -2,6 +2,7 @@
   imports = [
     ../../../modules/nixidy/cilium.nix
     ../../../modules/nixidy/kube-apiserver.nix
+    ../../../modules/nixidy/sops.nix
   ];
 
   nixidy.target = {
