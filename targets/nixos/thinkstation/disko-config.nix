@@ -55,6 +55,7 @@ in
           mode = "mirror";
           options.ashift = "12";
           rootFsOptions = {
+            canmount = "off";
             encryption = "aes-256-gcm";
             keyformat = "passphrase";
             keylocation = "file:///tmp/secret.key";
