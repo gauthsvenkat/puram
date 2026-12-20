@@ -16,7 +16,10 @@ rec {
     speedFactor = 2;
   };
 
-  ports.atticd = 8080;
+  ports = {
+    atticd = 8080;
+    nfs = 2049;
+  };
 
   healthcheck = rec {
     interval = 60;
