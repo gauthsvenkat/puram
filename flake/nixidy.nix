@@ -8,7 +8,7 @@
   libAgam,
 }:
 let
-  cluster = "homelab";
+  inherit (flakeCfg.k3s) clusterName;
   system = "x86_64-linux";
   pkgs = inputs.nixpkgs.legacyPackages.${system};
 in
@@ -25,9 +25,9 @@ in
 
         libAgam
         ;
-      targetCfg = targetCfgs.nixidy.${cluster};
+      targetCfg = targetCfgs.nixidy.${clusterName};
     };
-    envs.${cluster}.modules = [ ../targets/nixidy/${cluster} ];
+    envs.${clusterName}.modules = [ ../targets/nixidy/${clusterName} ];
   };
 
   devShells.${system}.nixidy = pkgs.mkShell {
