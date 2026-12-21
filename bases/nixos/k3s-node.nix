@@ -9,6 +9,7 @@ in
     ../../modules/nixos/services/attic.nix
     ../../modules/nixos/services/healthcheck.nix
     ../../modules/nixos/services/k3s/main.nix
+    ../../modules/nixos/services/k3s/openiscsi.nix
     ../../modules/nixos/system/clevis.nix
 
     ./server.nix
