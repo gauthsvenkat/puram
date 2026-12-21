@@ -66,6 +66,11 @@ in
       };
 
       statistics.enabled = true;
+
+      user_rules = [
+        "@@||sentry-cdn.com^"
+        "@@||sentry.io^"
+      ];
     };
   };
 }
