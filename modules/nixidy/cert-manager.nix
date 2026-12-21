@@ -12,10 +12,7 @@ let
     version = "v1.22.0";
     chartHash = "sha256-wYVQXFLx1hxiNo70Q5FojZ4TEjRYM54swDegXXjJ0f0=";
   };
-  values = {
-    crds.enabled = true;
-    startupapicheck.enabled = false;
-  };
+  values.crds.enabled = true;
   secretName = "cloudflare-token";
 in
 {
