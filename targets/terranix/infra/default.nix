@@ -1,6 +1,6 @@
 {
   imports = [
-    ../../../bases/terranix/opentofu.nix
+    ../../../bases/terranix/main.nix
 
     ../../../modules/terranix/cloudflare.nix
     ../../../modules/terranix/healthchecks.nix
