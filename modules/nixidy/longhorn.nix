@@ -1,4 +1,5 @@
 {
+  config,
   flakeCfg,
   inputs,
   lib,
@@ -6,6 +7,7 @@
   ...
 }:
 let
+  inherit (config.applications.longhorn) namespace;
   inherit (flakeCfg.backups) buckets region;
   inherit (flakeCfg.k3s) paths;
   chart = lib.helm.downloadHelmChart {
@@ -14,7 +16,7 @@ let
     version = "1.13.1";
     chartHash = "sha256-pqsQ5YNeEhQsPn/PRO64B0eLdh5fwMfs/QoAmyxmUoE=";
   };
-  secretName = "scaleway-backup";
+  secretName = "longhorn";
   values = {
     defaultBackupStore = {
       backupTarget = "s3://${buckets.longhorn}@${region}/";
@@ -24,10 +26,7 @@ let
       defaultDataPath = paths.longhorn;
       storageReservedPercentageForDefaultDisk = 10;
     };
-    persistence = {
-      defaultClass = false;
-      defaultClassReplicaCount = 2;
-    };
+    persistence.createStorageClass = false;
   };
 in
 {
@@ -51,6 +50,21 @@ in
         groups = [ "default" ];
         retain = 7;
         task = "backup";
+      };
+
+      storageClasses."longhorn-crypto" = {
+        provisioner = "driver.longhorn.io";
+        allowVolumeExpansion = true;
+        parameters = {
+          "csi.storage.k8s.io/node-expand-secret-name" = secretName;
+          "csi.storage.k8s.io/node-expand-secret-namespace" = namespace;
+          "csi.storage.k8s.io/node-publish-secret-name" = secretName;
+          "csi.storage.k8s.io/node-publish-secret-namespace" = namespace;
+          "csi.storage.k8s.io/node-stage-secret-name" = secretName;
+          "csi.storage.k8s.io/node-stage-secret-namespace" = namespace;
+          encrypted = "true";
+          numberOfReplicas = "2";
+        };
       };
     };
 

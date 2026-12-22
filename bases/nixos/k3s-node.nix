@@ -1,4 +1,4 @@
-{ targetCfg, ... }:
+{ pkgs, targetCfg, ... }:
 let
   inherit (targetCfg) hostname;
 in
@@ -23,4 +23,8 @@ in
     };
     supportedFilesystems = [ "nfs" ];
   };
+
+  # HACK: Longhorn runs `cryptsetup` on the host but only looks in standard paths like /usr/bin,
+  # which NixOS leaves empty.
+  systemd.tmpfiles.rules = [ "L+ /usr/bin/cryptsetup - - - - ${pkgs.cryptsetup}/bin/cryptsetup" ];
 }
