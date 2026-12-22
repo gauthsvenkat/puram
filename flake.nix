@@ -110,6 +110,7 @@
           region = "nl-ams";
           endpoint = "https://s3.${region}.scw.cloud";
           buckets = {
+            cnpg = "example-cnpg";
             headscale = "example-headscale";
             homeserver = "backups";
             longhorn = "example-longhorn";

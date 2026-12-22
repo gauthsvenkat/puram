@@ -80,6 +80,7 @@ in
           {
             project_ids = [ orgId ];
             permission_set_names = [
+              "ObjectStorageBucketsRead"
               "ObjectStorageObjectsDelete"
               "ObjectStorageObjectsRead"
               "ObjectStorageObjectsWrite"
