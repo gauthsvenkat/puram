@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (flakeCfg.backups) buckets region;
+  inherit (flakeCfg.backups) buckets endpoint region;
   inherit (targetCfg) alertEmail;
   inherit (targetCfg.scaleway) orgId ownerEmail;
   # attrNames :: { app::String -> bucketName::String } -> [ app::String ]
@@ -227,6 +227,14 @@ in
       sensitive = true;
     })
     // {
+      "longhorn" = {
+        value = {
+          "AWS_ACCESS_KEY_ID" = lib.tf.ref "scaleway_iam_api_key.longhorn.access_key";
+          "AWS_ENDPOINTS" = endpoint;
+          "AWS_SECRET_ACCESS_KEY" = lib.tf.ref "scaleway_iam_api_key.longhorn.secret_key";
+        };
+        sensitive = true;
+      };
       "tofu" = {
         value = {
           "TF_VAR_scaleway_access_key" = lib.tf.ref "scaleway_iam_api_key.opentofu.access_key";

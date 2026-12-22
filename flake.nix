@@ -112,6 +112,7 @@
           buckets = {
             headscale = "example-headscale";
             homeserver = "backups";
+            longhorn = "example-longhorn";
             pocket-id = "example-pocket-id";
             traccar = "example-traccar";
           };
